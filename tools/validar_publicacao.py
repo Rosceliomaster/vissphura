@@ -154,7 +154,7 @@ def validar_navegador(base, enviar_teste):
 
         page.goto(urljoin(base, "corrida.html"), wait_until="load")
         links_corrida = page.evaluate(
-            "return Array.from(document.querySelectorAll('[data-grupo-corrida-link]')).map(a => a.href)"
+            "() => Array.from(document.querySelectorAll('[data-grupo-corrida-link]')).map(a => a.href)"
         )
         ok = any("chat.whatsapp.com/" in link for link in links_corrida)
         print(f"  {'OK ' if ok else 'FALHA'} botão do grupo de corrida configurado")
@@ -191,7 +191,7 @@ def main():
     print("RESULTADO: site publicado e consistente.")
     print("====================================================")
     print("\nChecklist manual pendente:")
-    print("  [ ] Abrir o cadastro real e confirmar a linha em Cadastros_Aceite")
+    print("  [ ] Fazer uma inscrição de teste no Google Forms e conferir a resposta")
     print("  [ ] Testar o botão do grupo e conferir o convite da Comunidade")
     print("  [ ] Emitir/visualizar o certificado e baixar os dois PDFs")
     print("  [ ] Conferir uma resposta de teste no Google Forms e apagá-la depois")
