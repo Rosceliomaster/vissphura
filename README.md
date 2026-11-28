@@ -13,6 +13,7 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ├── CHECKLIST_PUBLICACAO.md     # Roteiro de validação após publicar
 ├── deploy.py                  # Atalho: python deploy.py
 ├── deploy_config.example.json # Modelo do arquivo local de configuração
+├── vercel.json                # Configuração do deploy estático no Vercel
 ├── index.html                 # Home
 ├── como-funciona.html         # Regulamento, progressão semanal, FAQ
 ├── premiacoes.html            # Trilha de conquistas + prévia do certificado
@@ -32,6 +33,7 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ├── tools/gerar_pdfs.py        # Regera os PDFs a partir do conteúdo
 ├── tools/publicar_github.py   # Publica no GitHub Pages (gh CLI)
 ├── tools/deploy.py            # Commit + push + Pages para Rosceliomaster/vissphura
+├── tools/deploy_vercel.py     # Commit + push para deploy automático no Vercel
 ├── tools/gerar_pacote_deploy.py # Gera vis_sphura_deploy_pack.zip compatível
 ├── tools/validar_publicacao.py # Valida o site já publicado
 └── README.md
@@ -81,7 +83,27 @@ A aba `Cadastros_Aceite` é criada automaticamente pelo script no primeiro envio
 - **Logotipo:** `assets/logo-vis-sphura.png` (arquivo original *Força e Forja Neon.png*) é usado no cabeçalho das páginas, na vitrine inicial, na página de premiações e como selo no certificado em canvas. Troque o arquivo mantendo esse nome para atualizar em todo o site.
 - **Paleta e tipografia:** variáveis no topo de `css/style.css`.
 
-## Publicar no GitHub Pages
+## Publicar no Vercel (fluxo atual)
+
+O repositório `Rosceliomaster/vissphura` está conectado ao Vercel. Cada push na branch `main` gera um deploy automático — não é preciso ativar o GitHub Pages.
+
+1. Autentique o GitHub uma vez: `gh auth login` (necessário apenas para o `gh`; o push em si usa as credenciais já configuradas do git).
+2. Preencha `deploy_config.json` com `apps_script_url` e `whatsapp_url`.
+3. Rode na raiz do projeto:
+
+```powershell
+python tools/deploy_vercel.py
+```
+
+O script atualiza as URLs em `js/main.js`, faz commit e push. Depois valide:
+
+```powershell
+python tools/validar_publicacao.py --url "https://SEU_PROJETO.vercel.app" --browser
+```
+
+`vercel.json` declara o projeto como estático (`framework: null`, raiz como `outputDirectory`).
+
+## Publicar no GitHub Pages (alternativa)
 
 Pré-requisito: GitHub CLI autenticado (`gh auth login`). O script abaixo atualiza as URLs reais em `js/main.js`, faz o commit, cria o repositório, faz o push e ativa o Pages:
 

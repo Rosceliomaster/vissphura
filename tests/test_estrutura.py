@@ -21,6 +21,7 @@ ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "CHECKLIST_PUBLICACAO.md",
     "deploy.py",
     "deploy_config.example.json",
+    "vercel.json",
     "css/style.css",
     "css/documentos.css",
     "js/main.js",
@@ -30,6 +31,7 @@ ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "tools/gerar_pdfs.py",
     "tools/publicar_github.py",
     "tools/deploy.py",
+    "tools/deploy_vercel.py",
     "tools/gerar_pacote_deploy.py",
     "tools/validar_publicacao.py",
     "regulamento.pdf",
@@ -218,6 +220,7 @@ class TestEstrutura(unittest.TestCase):
         self.assertIn("publicar_github.py", readme)
         self.assertIn("validar_publicacao.py", readme)
         self.assertIn("gerar_pacote_deploy.py", readme)
+        self.assertIn("deploy_vercel.py", readme)
 
 
 if __name__ == "__main__":
