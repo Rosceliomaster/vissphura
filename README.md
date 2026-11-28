@@ -18,6 +18,7 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ├── como-funciona.html         # Regulamento, progressão semanal, FAQ
 ├── premiacoes.html            # Trilha de conquistas + prévia do certificado
 ├── cadastro.html              # Inscrição oficial via Google Forms (iframe)
+├── corrida.html               # Vis a Vis — Dia a Dia de Corrida
 ├── patrocinadores.html        # Página dedicada + cotas + mídia kit
 ├── regulamento.html           # Regulamento completo (editável, imprime em PDF)
 ├── midia-kit.html             # Mídia kit comercial de 1 página
@@ -56,7 +57,19 @@ A inscrição é feita pelo **Google Forms oficial**, embutido em `cadastro.html
 - Formulário: `https://forms.gle/ifCJF1gzkNtdELmHA`
 - Comunidade: `https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw`
 
-As duas URLs ficam no topo de `js/main.js` (`GOOGLE_FORMS_URL` e `WHATSAPP_GROUP_URL`) e alimentam todos os botões com `data-forms-link` / `data-grupo-link`. O arquivo `google-apps-script/Codigo.gs` permanece no repositório como referência/backup para uma eventual integração direta com a planilha, mas **não é usado** no fluxo atual.
+As URLs ficam no topo de `js/main.js` e alimentam os botões por atributos `data-*`:
+
+- `GOOGLE_FORMS_URL` / `WHATSAPP_GROUP_URL` → treino diário (`data-forms-link`, `data-grupo-link`)
+- `GOOGLE_FORMS_CORRIDA_URL` / `WHATSAPP_CORRIDA_URL` → frente de corrida (`data-forms-corrida-link`, `data-grupo-corrida-link`)
+
+Grupos oficiais:
+
+- Treino diário: `https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw`
+- Vis a Vis Corrida: `https://chat.whatsapp.com/Kg9oU0zSGPUG8cDnSQ6xTT`
+
+A página `corrida.html` traz o guia de caminhada/trote, os tutoriais de Google Fit/Strava/outros apps, o padrão de legenda `Dia XX - Nome Completo - App/Distância`, as regras fixadas do grupo e o formulário embutido.
+
+O arquivo `google-apps-script/Codigo.gs` permanece como referência/backup: se usado, cadastros com `modalidade: "corrida"` são gravados na aba `Cadastros_Corrida`, sem misturar com `Cadastros_Aceite`.
 
 ### Segurança
 
@@ -110,7 +123,9 @@ Resultado: `https://SEU_USUARIO.github.io/SEU_REPO/`. O script pede confirmaçã
 ```json
 {
   "forms_url": "https://forms.gle/ifCJF1gzkNtdELmHA",
-  "whatsapp_url": "https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw"
+  "forms_corrida_url": "https://forms.gle/ifCJF1gzkNtdELmHA",
+  "whatsapp_url": "https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw",
+  "whatsapp_corrida_url": "https://chat.whatsapp.com/Kg9oU0zSGPUG8cDnSQ6xTT"
 }
 ```
 

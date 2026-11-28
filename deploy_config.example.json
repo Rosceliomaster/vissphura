@@ -1,7 +1,9 @@
 {
   "forms_url": "https://forms.gle/SEU_FORMULARIO",
-  "whatsapp_url": "https://chat.whatsapp.com/SEU_CONVITE",
+  "forms_corrida_url": "https://forms.gle/SEU_FORMULARIO_CORRIDA",
+  "whatsapp_url": "https://chat.whatsapp.com/SEU_CONVITE_TREINO",
+  "whatsapp_corrida_url": "https://chat.whatsapp.com/SEU_CONVITE_CORRIDA",
   "owner": "Rosceliomaster",
   "repo": "vissphura",
-  "observacao": "Inscrição oficial via Google Forms. Copie para deploy_config.json. Este arquivo é local e não vai para o GitHub."
+  "observacao": "Duas frentes: treino diário e Vis a Vis Corrida. Copie para deploy_config.json."
 }

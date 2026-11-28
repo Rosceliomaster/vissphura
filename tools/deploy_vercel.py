@@ -48,19 +48,25 @@ def push():
 def main():
     parser = argparse.ArgumentParser(description="Deploy VIS SPHURA via Vercel (push -> auto deploy).")
     parser.add_argument("--forms-url", default="", help="Link do Google Forms oficial")
-    parser.add_argument("--whatsapp-url", default="", help="Link de convite da Comunidade")
+    parser.add_argument("--forms-corrida-url", default="", help="Link do Forms da frente de corrida")
+    parser.add_argument("--whatsapp-url", default="", help="Link da Comunidade de treino")
+    parser.add_argument("--whatsapp-corrida-url", default="", help="Link do grupo Vis a Vis Corrida")
     parser.add_argument("--config", default="deploy_config.json", help="Arquivo local de configuração")
     parser.add_argument("--yes", action="store_true", help="Não pede confirmação")
     args = parser.parse_args()
 
     validar_estrutura_local()
     config = carregar_config(args.config)
-    apps_url = args.forms_url or str(config.get("forms_url", "")).strip()
-    whats_url = args.whatsapp_url or str(config.get("whatsapp_url", "")).strip()
-    if not apps_url or not whats_url:
+    urls_config = {
+        "GOOGLE_FORMS_URL": args.forms_url or str(config.get("forms_url", "")).strip(),
+        "GOOGLE_FORMS_CORRIDA_URL": args.forms_corrida_url or str(config.get("forms_corrida_url", "")).strip(),
+        "WHATSAPP_GROUP_URL": args.whatsapp_url or str(config.get("whatsapp_url", "")).strip(),
+        "WHATSAPP_CORRIDA_URL": args.whatsapp_corrida_url or str(config.get("whatsapp_corrida_url", "")).strip(),
+    }
+    if not any(urls_config.values()):
         print("AVISO: URLs não preenchidas — mantendo as configurações atuais.")
 
-    alterou = atualizar_urls(apps_url, whats_url)
+    alterou = atualizar_urls(urls_config)
     mensagem = "VIS SPHURA: configura inscricao via Forms e grupo (Vercel)" if alterou else "VIS SPHURA: ajustes para deploy Vercel"
     fazer_commit(mensagem)
     garantir_remote()

@@ -52,30 +52,28 @@ def executar(comando, *, entrada=None, verificar=True, silencioso=False):
     return proc
 
 
-def atualizar_urls(forms_url, whats_url):
-    if not forms_url and not whats_url:
-        print("[2] Nenhuma URL informada — mantendo configuração atual.")
-        return False
-
+def atualizar_urls(urls):
+    """urls: dicionário constante -> valor. Substitui apenas as constantes."""
     texto = MAIN_JS.read_text(encoding="utf-8")
     original = texto
-
-    if forms_url:
-        if not (forms_url.startswith("https://forms.gle/") or
-                forms_url.startswith("https://docs.google.com/forms/")):
-            raise SystemExit("ERRO: --forms-url deve ser um link do Google Forms.")
-        texto, n = re.subn(r"const GOOGLE_FORMS_URL = '[^']*';",
-                           f"const GOOGLE_FORMS_URL = '{forms_url}';", texto, count=1)
+    for constante, valor in urls.items():
+        if not valor:
+            continue
+        if "FORMS" in constante and not (
+            valor.startswith("https://forms.gle/") or
+            valor.startswith("https://docs.google.com/forms/")
+        ):
+            raise SystemExit(f"ERRO: {constante} deve ser um link do Google Forms.")
+        if "WHATSAPP" in constante and not valor.startswith("https://"):
+            raise SystemExit(f"ERRO: {constante} deve começar com https://")
+        texto, n = re.subn(
+            rf"const {constante} = '[^']*';",
+            f"const {constante} = '{valor}';",
+            texto,
+            count=1,
+        )
         if n != 1:
-            raise SystemExit("ERRO: constante GOOGLE_FORMS_URL não encontrada.")
-
-    if whats_url:
-        if not whats_url.startswith("https://"):
-            raise SystemExit("ERRO: --whatsapp-url deve começar com https://")
-        texto, n = re.subn(r"const WHATSAPP_GROUP_URL = '[^']*';",
-                           f"const WHATSAPP_GROUP_URL = '{whats_url}';", texto, count=1)
-        if n != 1:
-            raise SystemExit("ERRO: constante WHATSAPP_GROUP_URL não encontrada.")
+            raise SystemExit(f"ERRO: constante {constante} não encontrada em js/main.js.")
 
     if texto == original:
         print("[2] URLs já estavam configuradas.")
@@ -157,7 +155,9 @@ def carregar_config(caminho):
 def main():
     parser = argparse.ArgumentParser(description="Commit + deploy do VIS SPHURA no GitHub Pages.")
     parser.add_argument("--forms-url", default="", help="Link do Google Forms oficial")
-    parser.add_argument("--whatsapp-url", default="", help="Link de convite da Comunidade")
+    parser.add_argument("--forms-corrida-url", default="", help="Link do Forms da frente de corrida")
+    parser.add_argument("--whatsapp-url", default="", help="Link da Comunidade de treino")
+    parser.add_argument("--whatsapp-corrida-url", default="", help="Link do grupo Vis a Vis Corrida")
     parser.add_argument("--config", default="deploy_config.json", help="Arquivo local de configuração")
     parser.add_argument("--yes", action="store_true", help="Não pede confirmação antes do push")
     parser.add_argument("--no-pages", action="store_true", help="Não mexe nas configurações do Pages")
@@ -165,9 +165,13 @@ def main():
 
     validar_estrutura_local()
     config = carregar_config(args.config)
-    apps_url = args.forms_url or str(config.get("forms_url", "")).strip()
-    whats_url = args.whatsapp_url or str(config.get("whatsapp_url", "")).strip()
-    if not apps_url or not whats_url:
+    urls_config = {
+        "GOOGLE_FORMS_URL": args.forms_url or str(config.get("forms_url", "")).strip(),
+        "GOOGLE_FORMS_CORRIDA_URL": args.forms_corrida_url or str(config.get("forms_corrida_url", "")).strip(),
+        "WHATSAPP_GROUP_URL": args.whatsapp_url or str(config.get("whatsapp_url", "")).strip(),
+        "WHATSAPP_CORRIDA_URL": args.whatsapp_corrida_url or str(config.get("whatsapp_corrida_url", "")).strip(),
+    }
+    if not any(urls_config.values()):
         print("AVISO: URLs não preenchidas em deploy_config.json — mantendo as atuais.")
 
     if shutil.which("gh") is None:
@@ -180,7 +184,7 @@ def main():
     executar(["gh", "auth", "setup-git"], verificar=False, silencioso=True)
     print("[1] Autenticado. Git configurado para usar as credenciais do gh.")
 
-    alterou_urls = atualizar_urls(apps_url, whats_url)
+    alterou_urls = atualizar_urls(urls_config)
     mensagem = ("VIS SPHURA: configura URLs de producao" if alterou_urls
                 else "VIS SPHURA: atualizacoes antes do deploy")
     fazer_commit(mensagem)

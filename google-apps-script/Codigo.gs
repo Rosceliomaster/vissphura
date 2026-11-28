@@ -9,30 +9,49 @@
  * 2) Aba Extensões > Apps Script, apague o conteúdo e cole este código.
  * 3) Salve, Implantar > Nova implantação > App da Web.
  *    Executar como: Eu | Quem pode acessar: Qualquer pessoa.
- * 4) Copie a URL /exec e cole em GOOGLE_SCRIPT_URL em js/main.js.
+ * 4) Copie a URL /exec se quiser usar este endpoint como integração futura.
+ *    No fluxo atual, a inscrição oficial acontece pelo Google Forms.
+ * 5) Cadastros com modalidade "corrida" são gravados em Cadastros_Corrida.
  */
 
 const SHEET_NAME = 'Cadastros_Aceite';
+const SHEET_CORRIDA = 'Cadastros_Corrida';
+
+const CABECALHO_TREINO = [
+  'Data_Hora_Cadastro',
+  'Nome_Completo',
+  'WhatsApp',
+  'Cidade_UF',
+  'Nivel_Inicial',
+  'Aceite_Regras',
+  'Status_Grupo',
+  'Origem_Projeto'
+];
+
+const CABECALHO_CORRIDA = [
+  'Data_Hora_Cadastro',
+  'Nome_Completo',
+  'WhatsApp',
+  'E-mail',
+  'Nivel_Corrida',
+  'App_Principal',
+  'Aceite_Regras',
+  'Status_Grupo',
+  'Origem_Projeto'
+];
+
+function obterOuCriarAba(ss, nome, cabecalho) {
+  let sheet = ss.getSheetByName(nome);
+  if (!sheet) {
+    sheet = ss.insertSheet(nome);
+    sheet.appendRow(cabecalho);
+  }
+  return sheet;
+}
 
 function doPost(e) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
-
-    // Cria a aba e os cabeçalhos caso ainda não existam
-    if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow([
-        'Data_Hora_Cadastro',
-        'Nome_Completo',
-        'WhatsApp',
-        'Cidade_UF',
-        'Nivel_Inicial',
-        'Aceite_Regras',
-        'Status_Grupo',
-        'Origem_Projeto'
-      ]);
-    }
 
     // Lê dados enviados via JSON ou form-data
     let data = {};
@@ -46,10 +65,20 @@ function doPost(e) {
       data = e.parameter || {};
     }
 
+    // A frente de corrida grava em aba própria, sem misturar com o treino diário.
+    const modalidade = String(data.modalidade || '').toLowerCase().trim();
+    const ehCorrida = modalidade === 'corrida';
+    const sheet = ehCorrida
+      ? obterOuCriarAba(ss, SHEET_CORRIDA, CABECALHO_CORRIDA)
+      : obterOuCriarAba(ss, SHEET_NAME, CABECALHO_TREINO);
+
     const nomeCompleto = String(data.nome_completo || data.nome || '').trim();
     const whatsapp = String(data.whatsapp || '').trim();
     const cidadeUf = String(data.cidade_uf || data.cidade || '').trim();
     const nivelInicial = String(data.nivel_inicial || data.nivel || 'Iniciante').trim();
+    const email = String(data.email || '').trim();
+    const nivelCorrida = String(data.nivel_corrida || 'Iniciante Caminhada/Trote').trim();
+    const appPrincipal = String(data.app_principal || 'Google Fit').trim();
     const aceiteMarcado =
       data.aceite_regras === true ||
       String(data.aceite_regras || '').toLowerCase() === 'sim' ||
@@ -71,16 +100,30 @@ function doPost(e) {
       'dd/MM/yyyy HH:mm:ss'
     );
 
-    sheet.appendRow([
-      agora,
-      nomeCompleto,
-      whatsapp,
-      cidadeUf,
-      nivelInicial,
-      'SIM',
-      'Aguardando Entrada no Grupo',
-      'VIS SPHURA - Força & Forja Diária | Criação: Uracan Marketing Multimídia'
-    ]);
+    if (ehCorrida) {
+      sheet.appendRow([
+        agora,
+        nomeCompleto,
+        whatsapp,
+        email,
+        nivelCorrida,
+        appPrincipal,
+        'SIM',
+        'Aguardando Entrada no Grupo Vis a Vis Corrida',
+        'VIS SPHURA - Vis a Vis Corrida | Criação: Uracan Marketing Multimídia'
+      ]);
+    } else {
+      sheet.appendRow([
+        agora,
+        nomeCompleto,
+        whatsapp,
+        cidadeUf,
+        nivelInicial,
+        'SIM',
+        'Aguardando Entrada no Grupo',
+        'VIS SPHURA - Força & Forja Diária | Criação: Uracan Marketing Multimídia'
+      ]);
+    }
 
     return ContentService
       .createTextOutput(JSON.stringify({
@@ -137,6 +180,8 @@ function inicializarAbas() {
     const linha = 2;
     ctrl.getRange(linha, 33, 1, 1).setFormula('=COUNTIF(C2:AF2,"SIM")');
   }
+
+  obterOuCriarAba(ss, SHEET_CORRIDA, CABECALHO_CORRIDA);
 
   if (!ss.getSheetByName('Premiacao_Certificados')) {
     const prem = ss.insertSheet('Premiacao_Certificados');

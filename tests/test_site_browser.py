@@ -190,6 +190,7 @@ class TestSiteBrowser(unittest.TestCase):
             "premiacoes.html": "Premiações",
             "cadastro.html": "Inscrição Oficial",
             "patrocinadores.html": "Patrocinadores",
+            "corrida.html": "Vis a Vis",
             "regulamento.html": "Regulamento",
             "midia-kit.html": "Mídia Kit",
         }
@@ -219,13 +220,26 @@ class TestSiteBrowser(unittest.TestCase):
         )
         self.assertTrue(any("chat.whatsapp.com/" in link for link in grupo_links))
 
+    def test_frente_corrida_no_navegador(self):
+        self.driver.goto(self.url("corrida.html"))
+        hrefs = self.driver.eval(
+            "return Array.from(document.querySelectorAll('[data-grupo-corrida-link]')).map(a => a.href);"
+        )
+        self.assertTrue(any("Kg9oU0zSGPUG8cDnSQ6xTT" in link for link in hrefs))
+        forms = self.driver.eval(
+            "return Array.from(document.querySelectorAll('[data-forms-corrida-link]')).map(a => a.href);"
+        )
+        self.assertTrue(any("forms.gle/" in link for link in forms))
+        self.assertTrue(self.driver.is_visible("iframe"))
+
     def test_botoes_de_inscricao_em_todas_as_paginas(self):
         for pagina in ("index.html", "como-funciona.html", "premiacoes.html",
-                       "patrocinadores.html", "regulamento.html", "cadastro.html"):
+                       "patrocinadores.html", "regulamento.html", "cadastro.html",
+                       "corrida.html"):
             with self.subTest(pagina=pagina):
                 self.driver.goto(self.url(pagina))
                 links = self.driver.eval(
-                    "return Array.from(document.querySelectorAll('[data-forms-link]')).map(a => a.href);"
+                    "return Array.from(document.querySelectorAll('[data-forms-link], [data-forms-corrida-link]')).map(a => a.href);"
                 )
                 self.assertTrue(any("forms.gle/" in link for link in links))
 
@@ -240,8 +254,8 @@ class TestSiteBrowser(unittest.TestCase):
 
     def test_logotipo_carrega_em_todas_as_paginas(self):
         paginas = ("index.html", "como-funciona.html", "premiacoes.html",
-                   "cadastro.html", "patrocinadores.html", "regulamento.html",
-                   "midia-kit.html")
+                   "cadastro.html", "patrocinadores.html", "corrida.html",
+                   "regulamento.html", "midia-kit.html")
         for pagina in paginas:
             with self.subTest(pagina=pagina):
                 self.driver.goto(self.url(pagina))

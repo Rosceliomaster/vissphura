@@ -26,6 +26,7 @@ PAGINAS = [
     "premiacoes.html",
     "cadastro.html",
     "patrocinadores.html",
+    "corrida.html",
     "regulamento.html",
     "midia-kit.html",
     "regulamento.pdf",
@@ -42,8 +43,9 @@ TITULO_ESPERADO = {
     "index.html": "VIS SPHURA",
     "como-funciona.html": "Como Funciona",
     "premiacoes.html": "Premiações",
-    "cadastro.html": "Cadastro",
+    "cadastro.html": "Inscrição Oficial",
     "patrocinadores.html": "Patrocinadores",
+    "corrida.html": "Vis a Vis",
     "regulamento.html": "Regulamento",
     "midia-kit.html": "Mídia Kit",
 }
@@ -77,6 +79,7 @@ def validar_http(base):
         for trecho, descricao in (
             ("const GOOGLE_FORMS_URL = 'https://forms.gle/", "link do Google Forms configurado"),
             ("const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/", "link da Comunidade configurado"),
+            ("const WHATSAPP_CORRIDA_URL = 'https://chat.whatsapp.com/", "link do grupo de corrida configurado"),
         ):
             ok = trecho in js
             print(f"  {'OK ' if ok else 'FALHA'} {descricao}")
@@ -148,6 +151,15 @@ def validar_navegador(base, enviar_teste):
         print(f"  {'OK ' if ok else 'FALHA'} botão da Comunidade configurado")
         if not ok:
             falhas.append("link da Comunidade não configurado")
+
+        page.goto(urljoin(base, "corrida.html"), wait_until="load")
+        links_corrida = page.evaluate(
+            "return Array.from(document.querySelectorAll('[data-grupo-corrida-link]')).map(a => a.href)"
+        )
+        ok = any("chat.whatsapp.com/" in link for link in links_corrida)
+        print(f"  {'OK ' if ok else 'FALHA'} botão do grupo de corrida configurado")
+        if not ok:
+            falhas.append("link do grupo de corrida não configurado")
 
         if enviar_teste:
             print("\n  Inscrição agora acontece no Google Forms — preencha manualmente no navegador para testar.")

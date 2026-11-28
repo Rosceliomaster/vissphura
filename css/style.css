@@ -285,6 +285,18 @@ ul { margin: 0; padding: 0; list-style: none; }
   border: 1px solid var(--border);
 }
 
+/* padrão de legenda da frente de corrida */
+.padrao-envio {
+  background: #0d0a16;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: var(--lilac-light);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: .92rem;
+  word-break: break-word;
+}
+
 .main-nav { display: flex; align-items: center; gap: 26px; }
 .main-nav a:not(.btn) {
   font-size: .9rem;

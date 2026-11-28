@@ -14,6 +14,7 @@ HTML_FILES = [
     "premiacoes.html",
     "cadastro.html",
     "patrocinadores.html",
+    "corrida.html",
     "regulamento.html",
     "midia-kit.html",
 ]
@@ -131,8 +132,42 @@ class TestEstrutura(unittest.TestCase):
         for nome in HTML_FILES:
             with self.subTest(pagina=nome):
                 html = ler(nome)
-                self.assertIn("data-forms-link", html)
+                self.assertTrue(
+                    "data-forms-link" in html or "data-forms-corrida-link" in html,
+                    "Nenhum botão de inscrição encontrado",
+                )
                 self.assertIn("https://forms.gle/ifCJF1gzkNtdELmHA", html)
+
+    def test_frente_corrida_integrada(self):
+        corrida = ler("corrida.html")
+        for trecho in (
+            "Vis a Vis — Dia a Dia de Corrida",
+            "2 min de caminhada firme + 1 min de trote leve",
+            "Google Fit",
+            "Strava",
+            "Dia XX - Seu Nome Completo - [App / Distância ou Tempo]",
+            "viewform?embedded=true",
+            "data-grupo-corrida-link",
+            "https://chat.whatsapp.com/Kg9oU0zSGPUG8cDnSQ6xTT",
+            "data-forms-corrida-link",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, corrida)
+
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                self.assertIn('href="corrida.html"', ler(nome))
+
+        js = ler("js/main.js")
+        self.assertIn("const GOOGLE_FORMS_CORRIDA_URL", js)
+        self.assertIn("const WHATSAPP_CORRIDA_URL", js)
+        self.assertIn("https://chat.whatsapp.com/Kg9oU0zSGPUG8cDnSQ6xTT", js)
+
+        gs = ler("google-apps-script/Codigo.gs")
+        self.assertIn("Cadastros_Corrida", gs)
+        self.assertIn("modalidade", gs)
+        self.assertIn("nivel_corrida", gs)
+        self.assertIn("app_principal", gs)
 
     def test_politica_medalha_fisica_opcional(self):
         premiacoes = ler("premiacoes.html")

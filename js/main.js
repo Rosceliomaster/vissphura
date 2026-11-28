@@ -15,14 +15,22 @@
      quem já se inscreveu.
      ------------------------------------------------------------ */
   const GOOGLE_FORMS_URL = 'https://forms.gle/ifCJF1gzkNtdELmHA';
+  const GOOGLE_FORMS_CORRIDA_URL = 'https://forms.gle/ifCJF1gzkNtdELmHA';
   const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw';
+  const WHATSAPP_CORRIDA_URL = 'https://chat.whatsapp.com/Kg9oU0zSGPUG8cDnSQ6xTT';
 
   /* Mantém todos os botões de inscrição/grupo sincronizados. */
   document.querySelectorAll('[data-forms-link]').forEach(function (el) {
     el.href = GOOGLE_FORMS_URL;
   });
+  document.querySelectorAll('[data-forms-corrida-link]').forEach(function (el) {
+    el.href = GOOGLE_FORMS_CORRIDA_URL;
+  });
   document.querySelectorAll('[data-grupo-link]').forEach(function (el) {
     el.href = WHATSAPP_GROUP_URL;
+  });
+  document.querySelectorAll('[data-grupo-corrida-link]').forEach(function (el) {
+    el.href = WHATSAPP_CORRIDA_URL;
   });
 
   /* ---------- Cabeçalho e menu mobile ---------- */
