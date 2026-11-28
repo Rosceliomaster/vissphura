@@ -1,0 +1,214 @@
+"""Testes estruturais e de conteúdo do site VIS SPHURA.
+
+Executar: python3 -m unittest discover -s tests -v
+"""
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HTML_FILES = [
+    "index.html",
+    "como-funciona.html",
+    "premiacoes.html",
+    "cadastro.html",
+    "patrocinadores.html",
+    "regulamento.html",
+    "midia-kit.html",
+]
+ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
+    "css/style.css",
+    "css/documentos.css",
+    "js/main.js",
+    "assets/favicon.svg",
+    "assets/logo-vis-sphura.png",
+    "google-apps-script/Codigo.gs",
+    "tools/gerar_pdfs.py",
+    "regulamento.pdf",
+    "midia-kit.pdf",
+    "README.md",
+]
+
+
+def ler(caminho):
+    return (ROOT / caminho).read_text(encoding="utf-8")
+
+
+def blocos(html, padrao):
+    return re.findall(padrao, html, flags=re.DOTALL | re.IGNORECASE)
+
+
+class TestEstrutura(unittest.TestCase):
+    def test_arquivos_obrigatorios_existem(self):
+        for caminho in ARQUIVOS_OBRIGATORIOS:
+            with self.subTest(arquivo=caminho):
+                arquivo = ROOT / caminho
+                self.assertTrue(arquivo.is_file(), f"Arquivo ausente: {caminho}")
+                self.assertGreater(arquivo.stat().st_size, 0, f"Arquivo vazio: {caminho}")
+
+    def test_paginas_tem_estrutura_base(self):
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                html = ler(nome)
+                self.assertIn("<!DOCTYPE html>", html)
+                self.assertIn('lang="pt-BR"', html)
+                self.assertIn('name="viewport"', html)
+                self.assertIn('href="css/style.css"', html)
+                self.assertIn('src="js/main.js"', html)
+                self.assertIn('<header class="site-header"', html)
+                self.assertIn('<footer class="site-footer"', html)
+                self.assertIn('<aside class="sponsor-bar"', html)
+
+    def test_credito_autoria_presente_em_todas_as_paginas(self):
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                html = ler(nome)
+                self.assertIn("Criação e Copyright ©", html)
+                self.assertIn("Uracan Marketing Multimídia", html)
+                self.assertIn("11 98002-7861", html)
+
+    def test_uracan_nao_aparece_em_area_comercial(self):
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                html = ler(nome)
+                faixas = blocos(html, r'<aside class="sponsor-bar".*?</aside>')
+                self.assertEqual(len(faixas), 1, "Faixa fixa de patrocínios não encontrada")
+                self.assertNotIn("Uracan", faixas[0], "Uracan dentro da faixa comercial")
+                self.assertIn("VIS SPHURA", faixas[0])
+
+        patrocinadores = ler("patrocinadores.html")
+        for card in blocos(patrocinadores, r'<article class="card sponsor-card.*?</article>'):
+            self.assertNotIn("Uracan", card, "Uracan dentro de card de patrocinador")
+        convite = blocos(patrocinadores, r'<section[^>]*id="seja-patrocinador".*?</section>')
+        self.assertEqual(len(convite), 1)
+        self.assertNotIn("Uracan", convite[0], "Uracan dentro do convite comercial")
+
+    def test_cadastro_com_aceite_obrigatorio_desmarcado(self):
+        html = ler("cadastro.html")
+        self.assertIn('type="checkbox"', html)
+        self.assertIn('name="aceite_regras"', html)
+        checkbox = re.search(r'<input[^>]*name="aceite_regras"[^>]*>', html)
+        self.assertIsNotNone(checkbox)
+        self.assertNotIn("checked", checkbox.group(0), "Checkbox veio marcado por padrão")
+        self.assertIn("responsabilidade física", html)
+        self.assertIn("uso de imagem", html)
+        self.assertIn("Li e aceito as regras", html)
+        for campo in ("nome_completo", "whatsapp", "cidade_uf", "nivel_inicial"):
+            with self.subTest(campo=campo):
+                self.assertIn(f'name="{campo}"', html)
+
+    def test_logotipo_integrado_no_site(self):
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                html = ler(nome)
+                self.assertIn(
+                    '<img class="brand__logo" src="assets/logo-vis-sphura.png"',
+                    html,
+                    "Logotipo ausente no cabeçalho",
+                )
+        self.assertIn('hero-card__logo', ler("index.html"))
+        self.assertIn('cert-form__logo', ler("premiacoes.html"))
+        self.assertIn("assets/logo-vis-sphura.png", ler("js/main.js"))
+        self.assertIn("logoImage", ler("js/main.js"))
+
+    def test_validacao_e_mascara_de_whatsapp_no_js(self):
+        js = ler("js/main.js")
+        self.assertIn("function mascaraWhatsApp", js)
+        self.assertIn("digits.length < 10", js)
+        self.assertIn("digits.length > 11", js)
+        self.assertIn("setErro('whatsapp'", js)
+        self.assertIn("!campos.aceiteRegras.checked", js)
+        self.assertIn("É preciso aceitar as regras", js)
+
+    def test_integracao_apps_script_no_js(self):
+        js = ler("js/main.js")
+        self.assertIn("GOOGLE_SCRIPT_URL", js)
+        self.assertIn("WHATSAPP_GROUP_URL", js)
+        self.assertIn("mode: 'no-cors'", js)
+        for campo in ("nome_completo", "whatsapp", "cidade_uf", "nivel_inicial", "aceite_regras"):
+            with self.subTest(campo=campo):
+                self.assertIn(campo, js)
+
+    def test_politica_medalha_fisica_opcional(self):
+        premiacoes = ler("premiacoes.html")
+        self.assertIn("Medalha eletrônica", premiacoes)
+        self.assertIn("Medalha física", premiacoes)
+        self.assertIn("custo de produção", premiacoes)
+        self.assertIn("frete", premiacoes)
+        self.assertIn("margem", premiacoes)
+        self.assertIn("gratuitos", premiacoes.lower())
+
+    def test_marcos_do_piloto_e_do_longo_prazo(self):
+        paginas = "\n".join(ler(nome) for nome in ("index.html", "premiacoes.html"))
+        for marco in ("1 Dia", "1 Semana", "15 Dias", "1 Mês",
+                      "Bimestre", "Trimestre", "Semestre", "Ano"):
+            with self.subTest(marco=marco):
+                self.assertIn(marco, paginas)
+        self.assertIn("milestone--longo", paginas)
+
+    def test_links_internos_validos(self):
+        for nome in HTML_FILES:
+            html = ler(nome)
+            for href in re.findall(r'href="([^"]+\.html)(#[^"]+)?"', html):
+                arquivo, ancora = href
+                with self.subTest(pagina=nome, link=f"{arquivo}{ancora or ''}"):
+                    self.assertTrue((ROOT / arquivo).is_file(), f"Página inexistente: {arquivo}")
+                    if ancora:
+                        alvo = ler(arquivo)
+                        ids = re.findall(r'id="([^"]+)"', alvo)
+                        self.assertIn(ancora[1:], ids, f"Âncora inexistente: {arquivo}{ancora}")
+
+    def test_paleta_roxo_e_lilas(self):
+        css = ler("css/style.css").lower()
+        for cor in ("#6d28d9", "#7e22ce", "#c084fc", "#e9d5ff", "#110e1b", "#191426"):
+            with self.subTest(cor=cor):
+                self.assertIn(cor, css)
+
+    def test_apps_script_contrato(self):
+        gs = ler("google-apps-script/Codigo.gs")
+        for trecho in ("function doPost", "function doGet", "Cadastros_Aceite",
+                       "aceiteMarcado", "ContentService", "setMimeType",
+                       "Controle_30_Dias", "Premiacao_Certificados",
+                       "Data_Hora_Cadastro", "Status_Grupo"):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, gs)
+        self.assertIn("Criação e Copyright © Uracan Marketing Multimídia", gs)
+
+    def test_documentos_oficiais(self):
+        regulamento = ler("regulamento.html")
+        for trecho in ("Regulamento do Piloto de 30 Dias", "Cadastros_Aceite",
+                       "Controle_30_Dias", "Premiacao_Certificados",
+                       "medalha física", "Dia XX - Nome Completo", "data-imprimir"):
+            with self.subTest(documento="regulamento", trecho=trecho):
+                self.assertIn(trecho, regulamento)
+
+        midia = ler("midia-kit.html")
+        for trecho in ("Cotas de apoio", "Apoio pontual", "Especial",
+                       "A combinar", "organização do VIS SPHURA", "data-imprimir"):
+            with self.subTest(documento="midia-kit", trecho=trecho):
+                self.assertIn(trecho, midia)
+
+        for pdf in ("regulamento.pdf", "midia-kit.pdf"):
+            with self.subTest(pdf=pdf):
+                with (ROOT / pdf).open("rb") as arquivo:
+                    self.assertEqual(arquivo.read(4), b"%PDF")
+
+    def test_link_para_documentos_no_site(self):
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                html = ler(nome)
+                self.assertIn('href="regulamento.html"', html)
+                self.assertIn('href="midia-kit.html"', html)
+
+    def test_readme_com_instrucoes(self):
+        readme = ler("README.md")
+        self.assertIn("unittest discover", readme)
+        self.assertIn("Apps Script", readme)
+        self.assertIn("não é patrocinadora", readme)
+        self.assertIn("logo-vis-sphura.png", readme)
+        self.assertIn("gerar_pdfs.py", readme)
+
+
+if __name__ == "__main__":
+    unittest.main()
