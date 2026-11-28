@@ -93,19 +93,15 @@ class TestEstrutura(unittest.TestCase):
         self.assertEqual(len(convite), 1)
         self.assertNotIn("Uracan", convite[0], "Uracan dentro do convite comercial")
 
-    def test_cadastro_com_aceite_obrigatorio_desmarcado(self):
+    def test_inscricao_oficial_google_forms(self):
         html = ler("cadastro.html")
-        self.assertIn('type="checkbox"', html)
-        self.assertIn('name="aceite_regras"', html)
-        checkbox = re.search(r'<input[^>]*name="aceite_regras"[^>]*>', html)
-        self.assertIsNotNone(checkbox)
-        self.assertNotIn("checked", checkbox.group(0), "Checkbox veio marcado por padrão")
-        self.assertIn("responsabilidade física", html)
-        self.assertIn("uso de imagem", html)
-        self.assertIn("Li e aceito as regras", html)
-        for campo in ("nome_completo", "whatsapp", "cidade_uf", "nivel_inicial"):
-            with self.subTest(campo=campo):
-                self.assertIn(f'name="{campo}"', html)
+        self.assertIn("viewform?embedded=true", html)
+        self.assertIn("1FAIpQLSf_VNkoCv-duEQnRtjkC_yMTygONzuIHUpkTv7BdZJFdqsrnQ", html)
+        self.assertIn("data-forms-link", html)
+        self.assertIn("https://forms.gle/ifCJF1gzkNtdELmHA", html)
+        self.assertIn("data-grupo-link", html)
+        self.assertIn("https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw", html)
+        self.assertNotIn('id="formCadastro"', html, "Formulário customizado ainda presente")
 
     def test_logotipo_integrado_no_site(self):
         for nome in HTML_FILES:
@@ -121,23 +117,22 @@ class TestEstrutura(unittest.TestCase):
         self.assertIn("assets/logo-vis-sphura.png", ler("js/main.js"))
         self.assertIn("logoImage", ler("js/main.js"))
 
-    def test_validacao_e_mascara_de_whatsapp_no_js(self):
+    def test_configuracao_forms_e_grupo_no_js(self):
         js = ler("js/main.js")
-        self.assertIn("function mascaraWhatsApp", js)
-        self.assertIn("digits.length < 10", js)
-        self.assertIn("digits.length > 11", js)
-        self.assertIn("setErro('whatsapp'", js)
-        self.assertIn("!campos.aceiteRegras.checked", js)
-        self.assertIn("É preciso aceitar as regras", js)
+        self.assertIn("const GOOGLE_FORMS_URL", js)
+        self.assertIn("https://forms.gle/ifCJF1gzkNtdELmHA", js)
+        self.assertIn("const WHATSAPP_GROUP_URL", js)
+        self.assertIn("https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw", js)
+        self.assertIn("[data-forms-link]", js)
+        self.assertIn("[data-grupo-link]", js)
+        self.assertNotIn("GOOGLE_SCRIPT_URL", js)
 
-    def test_integracao_apps_script_no_js(self):
-        js = ler("js/main.js")
-        self.assertIn("GOOGLE_SCRIPT_URL", js)
-        self.assertIn("WHATSAPP_GROUP_URL", js)
-        self.assertIn("mode: 'no-cors'", js)
-        for campo in ("nome_completo", "whatsapp", "cidade_uf", "nivel_inicial", "aceite_regras"):
-            with self.subTest(campo=campo):
-                self.assertIn(campo, js)
+    def test_botoes_de_inscricao_apontam_para_forms(self):
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                html = ler(nome)
+                self.assertIn("data-forms-link", html)
+                self.assertIn("https://forms.gle/ifCJF1gzkNtdELmHA", html)
 
     def test_politica_medalha_fisica_opcional(self):
         premiacoes = ler("premiacoes.html")

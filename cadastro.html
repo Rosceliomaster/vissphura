@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastro com Aceite — VIS SPHURA</title>
-  <meta name="description" content="Inscreva-se gratuitamente no VIS SPHURA: nome completo, WhatsApp, cidade/UF, nível atual e aceite obrigatório das regras, responsabilidade física e uso de imagem.">
+  <title>Inscrição Oficial — VIS SPHURA</title>
+  <meta name="description" content="Inscrição oficial no VIS SPHURA — Força & Forja Diária pelo Google Forms: dados, aceite das regras, responsabilidade física e uso de imagem.">
   <meta name="theme-color" content="#110e1b">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -23,7 +23,7 @@
         <a href="como-funciona.html">Como Funciona</a>
         <a href="premiacoes.html">Premiações</a>
         <a href="patrocinadores.html">Patrocinadores</a>
-        <a class="btn btn--primary btn--sm" href="cadastro.html" aria-current="page">Quero entrar &rarr;</a>
+        <a class="btn btn--primary btn--sm" data-forms-link href="https://forms.gle/ifCJF1gzkNtdELmHA">Quero entrar &rarr;</a>
       </nav>
     </div>
   </header>
@@ -34,7 +34,7 @@
       <div class="container" style="position:relative;z-index:2">
         <span class="eyebrow">Inscrição aberta · primeira turma</span>
         <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">O seu <em>Dia 01</em> começa aqui.</h1>
-        <p class="hero__lead">Preencha com atenção. O aceite é obrigatório porque ele protege você, o grupo e o projeto. Depois de enviar, o link do WhatsApp é liberado na hora.</p>
+        <p class="hero__lead">A inscrição oficial é feita pelo formulário abaixo. Preencha com atenção: o aceite das regras, da responsabilidade física e do uso de imagem é obrigatório. Depois de enviar, entre na Comunidade e mande o vídeo do Dia 01.</p>
       </div>
     </section>
 
@@ -42,12 +42,12 @@
       <div class="container form-shell">
         <div class="form-side reveal">
           <div class="card">
-            <span class="eyebrow">Antes de começar</span>
-            <h3>O que acontece depois do envio?</h3>
+            <span class="eyebrow">Antes de preencher</span>
+            <h3>O que acontece depois?</h3>
             <ul style="margin-top:14px">
-              <li>Seus dados e o aceite são gravados na planilha do projeto.</li>
-              <li>Você recebe a confirmação com o botão de entrada no grupo.</li>
-              <li>Os avisos oficiais ficam separados dos vídeos da turma.</li>
+              <li>Seus dados e o aceite são registrados no formulário oficial.</li>
+              <li>Você entra na Comunidade pelo botão abaixo.</li>
+              <li>Avisos oficiais ficam separados dos vídeos da turma.</li>
               <li>Seu acompanhamento começa no Dia 01, com a legenda padrão.</li>
             </ul>
           </div>
@@ -61,70 +61,26 @@
             <p><a class="text-lilac" href="regulamento.html"><strong>Documento completo do regulamento &rarr;</strong></a></p>
             <p><a class="text-lilac" href="como-funciona.html#regras">Regras resumidas &rarr;</a></p>
           </div>
+          <div class="card card--flat">
+            <a class="btn btn--whatsapp btn--block" data-grupo-link href="https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw">Já me inscrevi — entrar na Comunidade &rarr;</a>
+          </div>
         </div>
 
-        <form class="form-card reveal" id="formCadastro" novalidate>
-          <span class="eyebrow">Formulário de inscrição</span>
-          <h2 style="margin:0 0 24px;font-size:1.7rem">Quero forjar com o VIS SPHURA</h2>
-
-          <div class="field">
-            <label for="nomeCompleto">Nome completo <span class="req" aria-hidden="true">*</span></label>
-            <input id="nomeCompleto" name="nome_completo" type="text" autocomplete="name" placeholder="Como quer ser chamado no certificado" required aria-describedby="err-nome">
-            <span class="field-error" id="err-nome" aria-live="polite"></span>
+        <div class="form-card reveal">
+          <span class="eyebrow">Formulário oficial</span>
+          <h2 style="margin:0 0 18px;font-size:1.7rem">Inscrição — Piloto de 30 Dias</h2>
+          <iframe
+            title="Formulário oficial de inscrição do VIS SPHURA"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSf_VNkoCv-duEQnRtjkC_yMTygONzuIHUpkTv7BdZJFdqsrnQ/viewform?embedded=true"
+            style="width:100%;height:2523px;border:0;border-radius:12px;background:#fff"
+            loading="lazy">Carregando…</iframe>
+          <div class="center" style="margin-top:20px">
+            <a class="btn btn--ghost" data-forms-link href="https://forms.gle/ifCJF1gzkNtdELmHA" target="_blank" rel="noopener">Abrir formulário em nova aba &rarr;</a>
           </div>
-
-          <div class="field">
-            <label for="whatsapp">WhatsApp <span class="req" aria-hidden="true">*</span></label>
-            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required aria-describedby="err-whatsapp">
-            <span class="field-error" id="err-whatsapp" aria-live="polite"></span>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="cidadeUf">Cidade/UF <span class="req" aria-hidden="true">*</span></label>
-              <input id="cidadeUf" name="cidade_uf" type="text" autocomplete="address-level2" placeholder="Ex.: São Paulo/SP" required aria-describedby="err-cidade">
-              <span class="field-error" id="err-cidade" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="nivelInicial">Nível atual <span class="req" aria-hidden="true">*</span></label>
-              <select id="nivelInicial" name="nivel_inicial" required aria-describedby="err-nivel">
-                <option value="">Selecione...</option>
-                <option value="Iniciante">Iniciante</option>
-                <option value="Intermediário">Intermediário</option>
-                <option value="Avançado">Avançado</option>
-                <option value="Prefiro adaptar / outro">Prefiro adaptar / outro</option>
-              </select>
-              <span class="field-error" id="err-nivel" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <div class="field">
-            <label id="aceiteLabel">Aceite obrigatório <span class="req" aria-hidden="true">*</span></label>
-            <label class="checkbox-field" id="aceiteBox" for="aceiteRegras">
-              <input id="aceiteRegras" name="aceite_regras" type="checkbox" value="SIM" aria-describedby="err-aceite">
-              <span><strong>Li e aceito as regras, a responsabilidade física e o uso de imagem.</strong> Autorizo o uso dos vídeos enviados para acompanhamento e divulgações/compilações do projeto, e confirmo que buscarei avaliação médica se necessário.</span>
-            </label>
-            <span class="field-error" id="err-aceite" aria-live="polite"></span>
-          </div>
-
-          <button class="btn btn--primary btn--block" type="submit">Enviar inscrição e liberar grupo &rarr;</button>
-          <p class="small" style="margin-top:14px;text-align:center">Campos marcados com * são obrigatórios. Seus dados são usados apenas para o projeto.</p>
-        </form>
+        </div>
       </div>
     </section>
   </main>
-
-  <!-- Modal de confirmação -->
-  <div class="modal" id="modalSucesso" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" aria-hidden="true">
-    <div class="modal__box">
-      <div class="modal__icon" aria-hidden="true">&#10004;</div>
-      <h2 id="modalTitulo">Inscrição recebida!</h2>
-      <p id="modalMensagem">Seu aceite foi registrado. Agora é só entrar no grupo e enviar o vídeo do Dia 01.</p>
-      <a class="btn btn--whatsapp btn--block" id="btnGrupo" href="#" target="_blank" rel="noopener">Entrar no grupo do WhatsApp &rarr;</a>
-      <button class="btn btn--ghost btn--block" id="btnFecharModal" type="button" style="margin-top:12px">Fechar</button>
-      <p class="modal__demo" id="modalDemo"></p>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -137,7 +93,7 @@
           <p style="margin-top:16px;max-width:320px">Um projeto de forja diária, gratuito para quem participa e aberto a quem quer apoiar.</p>
         </div>
         <div><h4>Navegue</h4><ul><li><a href="index.html">Início</a></li><li><a href="como-funciona.html">Como Funciona</a></li><li><a href="premiacoes.html">Premiações &amp; Conquistas</a></li><li><a href="cadastro.html">Cadastro</a></li><li><a href="patrocinadores.html">Patrocinadores</a></li></ul></div>
-        <div><h4>Importante</h4><ul><li><a href="regulamento.html">Regulamento completo</a></li><li><a href="midia-kit.html">Mídia kit comercial</a></li><li><a href="como-funciona.html#regras">Regulamento do piloto</a></li><li><a href="como-funciona.html#uso-imagem">Uso de imagem</a></li><li><a href="como-funciona.html#seguranca">Segurança física</a></li><li><a href="premiacoes.html#certificado">Certificado e medalhas</a></li></ul></div>
+        <div><h4>Importante</h4><ul><li><a href="regulamento.html">Regulamento completo</a></li><li><a href="midia-kit.html">Mídia kit comercial</a></li><li><a href="como-funciona.html#uso-imagem">Uso de imagem</a></li><li><a href="como-funciona.html#seguranca">Segurança física</a></li><li><a href="premiacoes.html#certificado">Certificado e medalhas</a></li></ul></div>
         <div><h4>Fale com a organização</h4><ul><li><a href="https://wa.me/5511980027861" target="_blank" rel="noopener">WhatsApp: 11 98002-7861</a></li><li><a href="patrocinadores.html#seja-patrocinador">Quero patrocinar</a></li></ul></div>
       </div>
       <div class="footer-bottom">

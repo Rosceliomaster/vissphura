@@ -17,7 +17,7 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ├── index.html                 # Home
 ├── como-funciona.html         # Regulamento, progressão semanal, FAQ
 ├── premiacoes.html            # Trilha de conquistas + prévia do certificado
-├── cadastro.html              # Formulário com aceite obrigatório
+├── cadastro.html              # Inscrição oficial via Google Forms (iframe)
 ├── patrocinadores.html        # Página dedicada + cotas + mídia kit
 ├── regulamento.html           # Regulamento completo (editável, imprime em PDF)
 ├── midia-kit.html             # Mídia kit comercial de 1 página
@@ -49,32 +49,20 @@ python -m http.server 8000
 
 Depois acesse `http://localhost:8000`.
 
-## Configurações obrigatórias antes de publicar
+## Configurações oficiais
 
-Edite o topo de `js/main.js`:
+A inscrição é feita pelo **Google Forms oficial**, embutido em `cadastro.html`:
 
-1. **`GOOGLE_SCRIPT_URL`** — cole a URL do App da Web do Apps Script (termina em `/exec`).
-2. **`WHATSAPP_GROUP_URL`** — cole o link real do grupo/comunidade.
+- Formulário: `https://forms.gle/ifCJF1gzkNtdELmHA`
+- Comunidade: `https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw`
 
-Enquanto esses valores estiverem com o texto `COLE_AQUI...`, o site funciona em **modo demonstração**: o formulário valida e confirma localmente, e o botão de confirmação direciona para a organização via `wa.me`.
-
-### Google Apps Script
-
-1. Crie uma Planilha Google.
-2. Em **Extensões > Apps Script**, cole o conteúdo de `google-apps-script/Codigo.gs`.
-3. **Implantar > Nova implantação > App da Web**
-   - Executar como: **Eu**
-   - Quem pode acessar: **Qualquer pessoa**
-4. Copie a URL `/exec` e cole em `GOOGLE_SCRIPT_URL`.
-5. (Opcional) Execute `inicializarAbas()` no editor para criar `Controle_30_Dias` e `Premiacao_Certificados`.
-
-A aba `Cadastros_Aceite` é criada automaticamente pelo script no primeiro envio.
+As duas URLs ficam no topo de `js/main.js` (`GOOGLE_FORMS_URL` e `WHATSAPP_GROUP_URL`) e alimentam todos os botões com `data-forms-link` / `data-grupo-link`. O arquivo `google-apps-script/Codigo.gs` permanece no repositório como referência/backup para uma eventual integração direta com a planilha, mas **não é usado** no fluxo atual.
 
 ### Segurança
 
-- Mantenha a planilha restrita à sua conta Google — nunca publique leitura aberta.
-- O `fetch` usa `mode: 'no-cors'`; por isso a confirmação é exibida localmente e o registro é feito no servidor do Apps Script.
-- Troque os links de exemplo de WhatsApp/patrocinadores pelos URLs reais.
+- O link da Comunidade não deve ser divulgado fora do site e do grupo.
+- O Google Forms deve ter o termo de aceite obrigatório e as respostas restritas à organização.
+- Troque os links de exemplo de patrocinadores pelos URLs reais.
 
 ## Personalização de conteúdo
 
@@ -88,7 +76,7 @@ A aba `Cadastros_Aceite` é criada automaticamente pelo script no primeiro envio
 O repositório `Rosceliomaster/vissphura` está conectado ao Vercel. Cada push na branch `main` gera um deploy automático — não é preciso ativar o GitHub Pages.
 
 1. Autentique o GitHub uma vez: `gh auth login` (necessário apenas para o `gh`; o push em si usa as credenciais já configuradas do git).
-2. Preencha `deploy_config.json` com `apps_script_url` e `whatsapp_url`.
+2. Preencha `deploy_config.json` com `forms_url` e `whatsapp_url`.
 3. Rode na raiz do projeto:
 
 ```powershell
@@ -109,36 +97,30 @@ Pré-requisito: GitHub CLI autenticado (`gh auth login`). O script abaixo atuali
 
 ```bash
 python tools/publicar_github.py \
-  --apps-script-url "https://script.google.com/macros/s/SEU_ID/exec" \
+  --forms-url "https://forms.gle/SEU_FORMULARIO" \
   --whatsapp-url "https://chat.whatsapp.com/SEU_CONVITE"
 ```
 
-Resultado: `https://SEU_USUARIO.github.io/vis-sphura/`. Para publicar em modo demonstração (sem as URLs), use `python tools/publicar_github.py --yes`. O script pede confirmação antes de publicar; use `--yes` para pular.
+Resultado: `https://SEU_USUARIO.github.io/SEU_REPO/`. O script pede confirmação antes de publicar; use `--yes` para pular.
 
 ### Fluxo pronto para o repositório `Rosceliomaster/vissphura`
 
-1. Autentique uma vez:
-
-```powershell
-gh auth login
-```
-
-2. Preencha `deploy_config.json` (arquivo local, **ignorado pelo Git**) com as duas URLs:
+1. Preencha `deploy_config.json` (arquivo local, **ignorado pelo Git**):
 
 ```json
 {
-  "apps_script_url": "https://script.google.com/macros/s/SEU_ID/exec",
-  "whatsapp_url": "https://chat.whatsapp.com/SEU_CONVITE"
+  "forms_url": "https://forms.gle/ifCJF1gzkNtdELmHA",
+  "whatsapp_url": "https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw"
 }
 ```
 
-3. Rode **um único comando** na raiz do projeto:
+2. Rode na raiz do projeto:
 
 ```powershell
 python deploy.py
 ```
 
-Ele faz commit do que estiver pendente, configura o `origin`, faz push da branch `main`, ativa o GitHub Pages e mostra a URL final `https://rosceliomaster.github.io/vissphura/`. Para pular a confirmação: `python deploy.py --yes`.
+Ele faz commit, configura o `origin`, faz push e ativa o GitHub Pages. Para pular a confirmação: `python deploy.py --yes`.
 
 Depois do deploy:
 
@@ -177,7 +159,7 @@ A suíte Python fica em `tests/` e usa apenas biblioteca padrão:
 python3 -m unittest discover -s tests -v
 ```
 
-Ela cobre estrutura dos arquivos, separação entre autoria e patrocínio, aceite obrigatório, validação de WhatsApp, marcos do piloto, links internos, navegação em navegador (Playwright/Selenium, com skip gracioso), canvas do certificado e o endpoint do Apps Script (opcional, via `VIS_SPHURA_APPS_SCRIPT_URL`). Detalhes em `tests/README_TESTES.md`.
+Ela cobre estrutura dos arquivos, separação entre autoria e patrocínio, formulário Google Forms embutido, links de inscrição e da Comunidade, marcos do piloto, links internos, navegação em navegador (Playwright/Selenium, com skip gracioso), canvas do certificado e o endpoint do Apps Script (opcional, via `VIS_SPHURA_APPS_SCRIPT_URL`). Detalhes em `tests/README_TESTES.md`.
 
 ## Créditos
 

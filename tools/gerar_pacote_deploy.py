@@ -33,7 +33,7 @@ CONTEÚDO
   tools/deploy.py            commit + push + GitHub Pages
   deploy_config.example.json modelo das URLs (copie para deploy_config.json)
   js/main.js                 JavaScript real do site
-  Codigo.gs                  Apps Script real (aba Cadastros_Aceite)
+  Codigo.gs                  Apps Script de referência (aba Cadastros_Aceite)
   .nojekyll                  necessário para GitHub Pages
 
 COMO USAR
@@ -48,7 +48,7 @@ COMO USAR
 
 3) Preencha deploy_config.json:
    {
-     "apps_script_url": "https://script.google.com/macros/s/SEU_ID/exec",
+     "forms_url": "https://forms.gle/SEU_FORMULARIO",
      "whatsapp_url": "https://chat.whatsapp.com/SEU_CONVITE"
    }
 

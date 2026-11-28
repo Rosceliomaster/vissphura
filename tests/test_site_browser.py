@@ -188,7 +188,7 @@ class TestSiteBrowser(unittest.TestCase):
             "index.html": "VIS SPHURA",
             "como-funciona.html": "Como Funciona",
             "premiacoes.html": "Premiações",
-            "cadastro.html": "Cadastro",
+            "cadastro.html": "Inscrição Oficial",
             "patrocinadores.html": "Patrocinadores",
             "regulamento.html": "Regulamento",
             "midia-kit.html": "Mídia Kit",
@@ -205,36 +205,29 @@ class TestSiteBrowser(unittest.TestCase):
         self.driver.click("nav.main-nav a[href='como-funciona.html']")
         self.assertIn("Como Funciona", self.driver.title())
 
-    def test_formulario_sem_aceite_bloqueia_envio(self):
+    def test_inscricao_google_forms_embutido(self):
         self.driver.goto(self.url("cadastro.html"))
-        self.driver.fill("#nomeCompleto", "Teste Sem Aceite")
-        self.driver.fill("#whatsapp", "11980027861")
-        self.driver.fill("#cidadeUf", "São Paulo/SP")
-        self.driver.select("#nivelInicial", "Iniciante")
-        self.driver.eval("document.getElementById('formCadastro').requestSubmit(); return true;")
-        time.sleep(0.2)
-        self.assertIn("É preciso aceitar", self.driver.get_text("#err-aceite"))
-        self.assertFalse(
-            self.driver.eval("return document.getElementById('modalSucesso').classList.contains('is-open');")
+        src = self.driver.eval("return document.querySelector('iframe').getAttribute('src');")
+        self.assertIn("docs.google.com/forms", src)
+        self.assertIn("embedded=true", src)
+        forms_links = self.driver.eval(
+            "return Array.from(document.querySelectorAll('[data-forms-link]')).map(a => a.href);"
         )
+        self.assertTrue(any("forms.gle/" in link for link in forms_links))
+        grupo_links = self.driver.eval(
+            "return Array.from(document.querySelectorAll('[data-grupo-link]')).map(a => a.href);"
+        )
+        self.assertTrue(any("chat.whatsapp.com/" in link for link in grupo_links))
 
-    def test_formulario_valido_exibe_modal_e_botao_do_grupo(self):
-        self.driver.goto(self.url("cadastro.html"))
-        self.driver.fill("#nomeCompleto", "Teste Com Aceite")
-        self.driver.fill("#whatsapp", "11980027861")
-        self.driver.fill("#cidadeUf", "São Paulo/SP")
-        self.driver.select("#nivelInicial", "Iniciante")
-        self.driver.check("#aceiteRegras")
-        self.driver.eval("document.getElementById('formCadastro').requestSubmit(); return true;")
-        time.sleep(0.4)
-        self.assertTrue(
-            self.driver.eval("return document.getElementById('modalSucesso').classList.contains('is-open');")
-        )
-        texto_botao = self.driver.get_text("#btnGrupo")
-        self.assertIn("WhatsApp", texto_botao)
-        href = self.driver.eval("return document.getElementById('btnGrupo').getAttribute('href');")
-        self.assertTrue(href.startswith("https://"))
-        self.assertIn("Modo demonstração", self.driver.get_text("#modalDemo"))
+    def test_botoes_de_inscricao_em_todas_as_paginas(self):
+        for pagina in ("index.html", "como-funciona.html", "premiacoes.html",
+                       "patrocinadores.html", "regulamento.html", "cadastro.html"):
+            with self.subTest(pagina=pagina):
+                self.driver.goto(self.url(pagina))
+                links = self.driver.eval(
+                    "return Array.from(document.querySelectorAll('[data-forms-link]')).map(a => a.href);"
+                )
+                self.assertTrue(any("forms.gle/" in link for link in links))
 
     def test_documentos_oficiais_abrirem(self):
         for pagina, trecho in (("regulamento.html", "Regulamento do Piloto"),

@@ -1,14 +1,14 @@
-"""Valida o site VIS SPHURA já publicado no GitHub Pages.
+"""Valida o site VIS SPHURA já publicado (Vercel ou GitHub Pages).
 
 Uso:
     python tools/validar_publicacao.py --url "https://SEU_USUARIO.github.io/vis-sphura/"
 
 Opções:
     --browser        usa Playwright (se instalado) para checar páginas e logo
-    --enviar-teste   envia UM cadastro de teste real (grava linha na planilha!)
+    --enviar-teste   lembra que a inscrição deve ser testada no Google Forms
 
-Por padrão não envia nada para a planilha: apenas lê páginas e valida o formulário
-sem aceite. O envio real só acontece com --enviar-teste.
+A inscrição oficial acontece no Google Forms. O script apenas lê as páginas,
+verifica o iframe e os links — nunca grava dados.
 
 Criação e Copyright © Uracan Marketing Multimídia — Fone: 11 98002-7861
 """
@@ -75,14 +75,13 @@ def validar_http(base):
     if status == 200:
         js = corpo.decode("utf-8", errors="replace")
         for trecho, descricao in (
-            ("COLE_AQUI_A_URL_DO_APP_DA_WEB_EXEC", "URL do Apps Script ainda é placeholder"),
-            ("COLE_AQUI_O_LINK_DO_GRUPO_WHATSAPP", "Link do grupo ainda é placeholder"),
+            ("const GOOGLE_FORMS_URL = 'https://forms.gle/", "link do Google Forms configurado"),
+            ("const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/", "link da Comunidade configurado"),
         ):
-            if trecho in js:
+            ok = trecho in js
+            print(f"  {'OK ' if ok else 'FALHA'} {descricao}")
+            if not ok:
                 falhas.append(descricao)
-                print(f"  FALHA {descricao}")
-            else:
-                print(f"  OK    {descricao} -> configurado")
 
     status, _, _, corpo = buscar(urljoin(base, "index.html"))
     if status == 200:
@@ -126,40 +125,39 @@ def validar_navegador(base, enviar_teste):
         if w <= 0:
             falhas.append("logotipo não carregou")
 
-        # Validação sem aceite: não grava nada na planilha.
+        # Inscrição oficial: Google Forms embutido + link da Comunidade.
         page.goto(urljoin(base, "cadastro.html"), wait_until="load")
-        page.fill("#nomeCompleto", "Validacao Sem Aceite")
-        page.fill("#whatsapp", "11980027861")
-        page.fill("#cidadeUf", "Sao Paulo/SP")
-        page.select_option("#nivelInicial", "Iniciante")
-        page.evaluate("() => { document.getElementById('formCadastro').requestSubmit(); }")
-        page.wait_for_timeout(300)
-        erro = page.locator("#err-aceite").inner_text()
-        aberto = page.evaluate("() => document.getElementById('modalSucesso').classList.contains('is-open')")
-        ok = "É preciso aceitar" in erro and not aberto
-        print(f"  {'OK ' if ok else 'FALHA'} cadastro sem aceite foi bloqueado")
+        iframe_src = page.locator("iframe").first.get_attribute("src") or ""
+        ok = "docs.google.com/forms" in iframe_src and "embedded=true" in iframe_src
+        print(f"  {'OK ' if ok else 'FALHA'} formulário Google Forms embutido")
         if not ok:
-            falhas.append("aceite obrigatório não bloqueou")
+            falhas.append("formulário Google Forms não embutido")
+
+        links_forms = page.evaluate(
+            "() => Array.from(document.querySelectorAll('[data-forms-link]')).map(a => a.href)"
+        )
+        ok = any("forms.gle/" in link for link in links_forms)
+        print(f"  {'OK ' if ok else 'FALHA'} botões apontam para o Forms")
+        if not ok:
+            falhas.append("botões de inscrição não apontam para o Forms")
+
+        links_grupo = page.evaluate(
+            "() => Array.from(document.querySelectorAll('[data-grupo-link]')).map(a => a.href)"
+        )
+        ok = any("chat.whatsapp.com/" in link for link in links_grupo)
+        print(f"  {'OK ' if ok else 'FALHA'} botão da Comunidade configurado")
+        if not ok:
+            falhas.append("link da Comunidade não configurado")
 
         if enviar_teste:
-            print("\n  ATENÇÃO: --enviar-teste ativo — será gravada uma linha real na planilha.")
-            page.locator("#aceiteRegras").check()
-            page.fill("#nomeCompleto", "TESTE PUBLICACAO VIS SPHURA")
-            page.evaluate("() => { document.getElementById('formCadastro').requestSubmit(); }")
-            page.wait_for_timeout(600)
-            aberto = page.evaluate("() => document.getElementById('modalSucesso').classList.contains('is-open')")
-            botao = page.locator("#btnGrupo").inner_text()
-            print(f"  {'OK ' if aberto else 'FALHA'} modal apareceu | botão: {botao}")
-            if not aberto:
-                falhas.append("modal de confirmação não apareceu")
-            print("  >>> Apague a linha 'TESTE PUBLICACAO VIS SPHURA' de Cadastros_Aceite.")
+            print("\n  Inscrição agora acontece no Google Forms — preencha manualmente no navegador para testar.")
 
         browser.close()
     return falhas
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Valida a publicação do VIS SPHURA no GitHub Pages.")
+    parser = argparse.ArgumentParser(description="Valida a publicação do VIS SPHURA no ar.")
     parser.add_argument("--url", required=True, help="URL base do site publicado")
     parser.add_argument("--browser", action="store_true", help="roda checagens com Playwright")
     parser.add_argument("--enviar-teste", action="store_true", help="envia um cadastro real de teste")
@@ -184,7 +182,7 @@ def main():
     print("  [ ] Abrir o cadastro real e confirmar a linha em Cadastros_Aceite")
     print("  [ ] Testar o botão do grupo e conferir o convite da Comunidade")
     print("  [ ] Emitir/visualizar o certificado e baixar os dois PDFs")
-    print("  [ ] Apagar linhas de teste da planilha")
+    print("  [ ] Conferir uma resposta de teste no Google Forms e apagá-la depois")
     print("  [ ] Divulgar a abertura da turma")
 
 

@@ -2,7 +2,7 @@
 
 Faz, em um único comando:
   1. verifica/autentica o GitHub CLI e configura o git para usar essas credenciais;
-  2. atualiza as URLs reais em js/main.js (se informadas);
+  2. atualiza o link do Google Forms e da Comunidade em js/main.js;
   3. faz git add + commit das alterações pendentes;
   4. faz push da branch main para origin;
   5. ativa o GitHub Pages (main / raiz);
@@ -14,7 +14,7 @@ Uso (depois de gh auth login):
 
 Também aceita URLs direto na linha de comando:
     python tools/deploy.py ^
-      --apps-script-url "https://script.google.com/macros/s/SEU_ID/exec" ^
+      --forms-url "https://forms.gle/SEU_FORMULARIO" ^
       --whatsapp-url "https://chat.whatsapp.com/SEU_CONVITE"
 
 Sem confirmação: adicione --yes. O arquivo deploy_config.json é local e
@@ -52,21 +52,22 @@ def executar(comando, *, entrada=None, verificar=True, silencioso=False):
     return proc
 
 
-def atualizar_urls(apps_url, whats_url):
-    if not apps_url and not whats_url:
+def atualizar_urls(forms_url, whats_url):
+    if not forms_url and not whats_url:
         print("[2] Nenhuma URL informada — mantendo configuração atual.")
         return False
 
     texto = MAIN_JS.read_text(encoding="utf-8")
     original = texto
 
-    if apps_url:
-        if not (apps_url.startswith("https://script.google.com/macros/s/") and "/exec" in apps_url):
-            raise SystemExit("ERRO: --apps-script-url deve terminar em /exec.")
-        texto, n = re.subn(r"const GOOGLE_SCRIPT_URL = '[^']*';",
-                           f"const GOOGLE_SCRIPT_URL = '{apps_url}';", texto, count=1)
+    if forms_url:
+        if not (forms_url.startswith("https://forms.gle/") or
+                forms_url.startswith("https://docs.google.com/forms/")):
+            raise SystemExit("ERRO: --forms-url deve ser um link do Google Forms.")
+        texto, n = re.subn(r"const GOOGLE_FORMS_URL = '[^']*';",
+                           f"const GOOGLE_FORMS_URL = '{forms_url}';", texto, count=1)
         if n != 1:
-            raise SystemExit("ERRO: constante GOOGLE_SCRIPT_URL não encontrada.")
+            raise SystemExit("ERRO: constante GOOGLE_FORMS_URL não encontrada.")
 
     if whats_url:
         if not whats_url.startswith("https://"):
@@ -129,17 +130,17 @@ def validar_estrutura_local():
     """Impede deploy se alguém extrair um pacote de outra versão do site."""
     main_js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
     cadastro = (ROOT / "cadastro.html").read_text(encoding="utf-8")
-    if "const GOOGLE_SCRIPT_URL" not in main_js or "formCadastro" not in main_js:
+    if "const GOOGLE_FORMS_URL" not in main_js or "const WHATSAPP_GROUP_URL" not in main_js:
         raise SystemExit(
             "ERRO: js/main.js não parece ser a versão deste projeto.\n"
             "Se você extraiu um pacote externo, restaure o js/main.js original antes de continuar."
         )
-    if 'id="formCadastro"' not in cadastro:
+    if "viewform?embedded=true" not in cadastro or "data-grupo-link" not in cadastro:
         raise SystemExit(
-            "ERRO: cadastro.html não contém o formulário esperado (formCadastro).\n"
+            "ERRO: cadastro.html não contém o formulário Google Forms embutido.\n"
             "O pacote aplicado é incompatível com este site."
         )
-    print("[0] Estrutura local conferida (formCadastro + constantes de configuração).")
+    print("[0] Estrutura local conferida (Google Forms embutido + constantes de configuração).")
 
 
 def carregar_config(caminho):
@@ -155,7 +156,7 @@ def carregar_config(caminho):
 
 def main():
     parser = argparse.ArgumentParser(description="Commit + deploy do VIS SPHURA no GitHub Pages.")
-    parser.add_argument("--apps-script-url", default="", help="URL /exec do Apps Script")
+    parser.add_argument("--forms-url", default="", help="Link do Google Forms oficial")
     parser.add_argument("--whatsapp-url", default="", help="Link de convite da Comunidade")
     parser.add_argument("--config", default="deploy_config.json", help="Arquivo local de configuração")
     parser.add_argument("--yes", action="store_true", help="Não pede confirmação antes do push")
@@ -164,10 +165,10 @@ def main():
 
     validar_estrutura_local()
     config = carregar_config(args.config)
-    apps_url = args.apps_script_url or str(config.get("apps_script_url", "")).strip()
+    apps_url = args.forms_url or str(config.get("forms_url", "")).strip()
     whats_url = args.whatsapp_url or str(config.get("whatsapp_url", "")).strip()
     if not apps_url or not whats_url:
-        print("AVISO: URLs não preenchidas em deploy_config.json — deploy em modo demonstração.")
+        print("AVISO: URLs não preenchidas em deploy_config.json — mantendo as atuais.")
 
     if shutil.which("gh") is None:
         raise SystemExit("ERRO: GitHub CLI não encontrado. Instale e rode: gh auth login")

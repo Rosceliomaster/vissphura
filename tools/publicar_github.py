@@ -4,7 +4,7 @@ Pré-requisito: GitHub CLI autenticado -> gh auth login
 
 Uso:
     python tools/publicar_github.py \
-        --apps-script-url "https://script.google.com/macros/s/SEU_ID/exec" \
+        --forms-url "https://forms.gle/SEU_FORMULARIO" \
         --whatsapp-url "https://chat.whatsapp.com/SEU_CONVITE"
 
 Para apenas criar/publicar sem alterar as URLs (modo demonstração):
@@ -51,33 +51,34 @@ def executar(comando, *, entrada=None, verificar=True, silencioso=False):
     return processo
 
 
-def validar_urls(apps_url, whats_url):
-    if apps_url and not (
-        apps_url.startswith("https://script.google.com/macros/s/") and "/exec" in apps_url
+def validar_urls(forms_url, whats_url):
+    if forms_url and not (
+        forms_url.startswith("https://forms.gle/") or
+        forms_url.startswith("https://docs.google.com/forms/")
     ):
-        raise SystemExit("ERRO: --apps-script-url deve ser a URL /exec do Apps Script.")
+        raise SystemExit("ERRO: --forms-url deve ser um link do Google Forms.")
     if whats_url and not whats_url.startswith("https://"):
         raise SystemExit("ERRO: --whatsapp-url deve começar com https://")
 
 
-def atualizar_main_js(apps_url, whats_url):
-    """Substitui apenas os placeholders, preservando o resto do arquivo."""
-    if not apps_url and not whats_url:
-        print("Aviso: nenhuma URL informada — site permanecerá em modo demonstração.")
+def atualizar_main_js(forms_url, whats_url):
+    """Substitui apenas as constantes, preservando o resto do arquivo."""
+    if not forms_url and not whats_url:
+        print("Aviso: nenhuma URL informada — mantendo configuração atual.")
         return False
 
     texto = MAIN_JS.read_text(encoding="utf-8")
     original = texto
 
-    if apps_url:
+    if forms_url:
         texto, n = re.subn(
-            r"const GOOGLE_SCRIPT_URL = '[^']*';",
-            f"const GOOGLE_SCRIPT_URL = '{apps_url}';",
+            r"const GOOGLE_FORMS_URL = '[^']*';",
+            f"const GOOGLE_FORMS_URL = '{forms_url}';",
             texto,
             count=1,
         )
         if n != 1:
-            raise SystemExit("ERRO: não encontrei a constante GOOGLE_SCRIPT_URL em js/main.js.")
+            raise SystemExit("ERRO: não encontrei a constante GOOGLE_FORMS_URL em js/main.js.")
 
     if whats_url:
         texto, n = re.subn(
@@ -166,7 +167,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Publica o VIS SPHURA no GitHub Pages e configura as URLs do projeto."
     )
-    parser.add_argument("--apps-script-url", default="", help="URL /exec do Google Apps Script")
+    parser.add_argument("--forms-url", default="", help="Link do Google Forms oficial")
     parser.add_argument("--whatsapp-url", default="", help="Link de convite do grupo/comunidade")
     parser.add_argument("--repo", default="vis-sphura", help="Nome do repositório (padrão: vis-sphura)")
     parser.add_argument("--owner", default="", help="Dono do repositório (padrão: usuário autenticado)")
@@ -181,7 +182,7 @@ def main():
     if auth.returncode != 0:
         raise SystemExit("ERRO: GitHub não autenticado. Rode: gh auth login")
 
-    validar_urls(args.apps_script_url, args.whatsapp_url)
+    validar_urls(args.forms_url, args.whatsapp_url)
 
     owner = args.owner or executar(
         ["gh", "api", "user", "--jq", ".login"], silencioso=True
@@ -189,7 +190,7 @@ def main():
     if not owner:
         raise SystemExit("ERRO: não foi possível descobrir seu usuário do GitHub. Use --owner.")
 
-    alterou = atualizar_main_js(args.apps_script_url, args.whatsapp_url)
+    alterou = atualizar_main_js(args.forms_url, args.whatsapp_url)
     mensagem = (
         "VIS SPHURA: configura URLs de producao"
         if alterou

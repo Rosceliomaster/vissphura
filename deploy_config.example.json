@@ -1,7 +1,7 @@
 {
-  "apps_script_url": "",
-  "whatsapp_url": "",
+  "forms_url": "https://forms.gle/SEU_FORMULARIO",
+  "whatsapp_url": "https://chat.whatsapp.com/SEU_CONVITE",
   "owner": "Rosceliomaster",
   "repo": "vissphura",
-  "observacao": "Copie para deploy_config.json e preencha as duas URLs. O arquivo real é ignorado pelo Git e nunca vai para o repositório público."
+  "observacao": "Inscrição oficial via Google Forms. Copie para deploy_config.json. Este arquivo é local e não vai para o GitHub."
 }

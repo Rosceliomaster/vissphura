@@ -8,22 +8,22 @@
   'use strict';
 
   /* ------------------------------------------------------------
-     CONFIGURAÇÕES — EDITE AQUI ANTES DE PUBLICAR
+     CONFIGURAÇÕES OFICIAIS
      ------------------------------------------------------------
-     1) GOOGLE_SCRIPT_URL: cole a URL do App da Web gerada no
-        Google Apps Script (termina em /exec). Veja o arquivo
-        google-apps-script/Codigo.gs e o README.md.
-     2) WHATSAPP_GROUP_URL: cole o link real do grupo/comunidade.
-        Enquanto não for configurado, o botão de confirmação
-        direciona para a organização via wa.me.
+     A inscrição é feita pelo Google Forms oficial (embebido na
+     página de cadastro). O link da Comunidade é liberado para
+     quem já se inscreveu.
      ------------------------------------------------------------ */
-  const GOOGLE_SCRIPT_URL = 'COLE_AQUI_A_URL_DO_APP_DA_WEB_EXEC';
-  const WHATSAPP_GROUP_URL = 'COLE_AQUI_O_LINK_DO_GRUPO_WHATSAPP';
+  const GOOGLE_FORMS_URL = 'https://forms.gle/ifCJF1gzkNtdELmHA';
+  const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw';
 
-  const CONTATO_WHATSAPP = 'https://wa.me/5511980027861';
-  const CONTATO_TEXTO = 'Ol%C3%A1!%20Quero%20entrar%20no%20grupo%20VIS%20SPHURA';
-
-  const isPlaceholder = (v) => !v || /COLE_AQUI|SUA_URL|SEU_LINK/i.test(v);
+  /* Mantém todos os botões de inscrição/grupo sincronizados. */
+  document.querySelectorAll('[data-forms-link]').forEach(function (el) {
+    el.href = GOOGLE_FORMS_URL;
+  });
+  document.querySelectorAll('[data-grupo-link]').forEach(function (el) {
+    el.href = WHATSAPP_GROUP_URL;
+  });
 
   /* ---------- Cabeçalho e menu mobile ---------- */
   const header = document.querySelector('.site-header');
@@ -265,179 +265,4 @@
     }
   }
 
-  /* ============================================================
-     FORMULÁRIO DE CADASTRO (página Cadastro)
-     ============================================================ */
-  const form = document.getElementById('formCadastro');
-  if (form) {
-    const campos = {
-      nomeCompleto: document.getElementById('nomeCompleto'),
-      whatsapp: document.getElementById('whatsapp'),
-      cidadeUf: document.getElementById('cidadeUf'),
-      nivelInicial: document.getElementById('nivelInicial'),
-      aceiteRegras: document.getElementById('aceiteRegras')
-    };
-    const erros = {
-      nomeCompleto: document.getElementById('err-nome'),
-      whatsapp: document.getElementById('err-whatsapp'),
-      cidadeUf: document.getElementById('err-cidade'),
-      nivelInicial: document.getElementById('err-nivel'),
-      aceiteRegras: document.getElementById('err-aceite')
-    };
-    const aceiteBox = document.getElementById('aceiteBox');
-    const btnSubmit = form.querySelector('button[type="submit"]');
-    const modal = document.getElementById('modalSucesso');
-    const btnGrupo = document.getElementById('btnGrupo');
-    const btnFecharModal = document.getElementById('btnFecharModal');
-    const modalDemo = document.getElementById('modalDemo');
-    let ultimoFoco = null;
-
-    /* Máscara de WhatsApp enquanto digita */
-    function mascaraWhatsApp(valor) {
-      const d = valor.replace(/\D/g, '').slice(0, 11);
-      if (d.length <= 2) return d.length ? '(' + d : '';
-      if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
-      const divisor = d.length > 10 ? 7 : 6;
-      return '(' + d.slice(0, 2) + ') ' + d.slice(2, divisor) + '-' + d.slice(divisor);
-    }
-    campos.whatsapp.addEventListener('input', function () {
-      campos.whatsapp.value = mascaraWhatsApp(campos.whatsapp.value);
-    });
-
-    function setErro(campo, mensagem) {
-      const input = campos[campo];
-      const alvo = erros[campo];
-      if (alvo) alvo.textContent = mensagem;
-      if (input) input.classList.toggle('is-invalid', Boolean(mensagem));
-      if (campo === 'aceiteRegras' && aceiteBox) aceiteBox.classList.toggle('is-invalid', Boolean(mensagem));
-    }
-
-    function validar() {
-      let ok = true;
-      let primeiroInvalido = null;
-
-      const nome = campos.nomeCompleto.value.trim();
-      if (nome.length < 3 || nome.split(/\s+/).length < 2) {
-        setErro('nomeCompleto', 'Informe nome e sobrenome.');
-        ok = false; primeiroInvalido = primeiroInvalido || campos.nomeCompleto;
-      } else setErro('nomeCompleto', '');
-
-      const digits = campos.whatsapp.value.replace(/\D/g, '');
-      if (digits.length < 10 || digits.length > 11) {
-        setErro('whatsapp', 'Digite um WhatsApp com DDD (10 ou 11 dígitos).');
-        ok = false; primeiroInvalido = primeiroInvalido || campos.whatsapp;
-      } else setErro('whatsapp', '');
-
-      if (campos.cidadeUf.value.trim().length < 3) {
-        setErro('cidadeUf', 'Informe cidade e UF (ex.: São Paulo/SP).');
-        ok = false; primeiroInvalido = primeiroInvalido || campos.cidadeUf;
-      } else setErro('cidadeUf', '');
-
-      if (!campos.nivelInicial.value) {
-        setErro('nivelInicial', 'Selecione seu nível atual.');
-        ok = false; primeiroInvalido = primeiroInvalido || campos.nivelInicial;
-      } else setErro('nivelInicial', '');
-
-      if (!campos.aceiteRegras.checked) {
-        setErro('aceiteRegras', 'É preciso aceitar as regras para se inscrever.');
-        ok = false; primeiroInvalido = primeiroInvalido || campos.aceiteRegras;
-      } else setErro('aceiteRegras', '');
-
-      if (primeiroInvalido) primeiroInvalido.focus();
-      return ok;
-    }
-
-    // limpa o erro assim que o usuário corrige o campo
-    Object.keys(campos).forEach(function (chave) {
-      campos[chave].addEventListener(chave === 'nivelInicial' ? 'change' : 'input', function () {
-        setErro(chave, '');
-      });
-    });
-
-    function abrirModal() {
-      const usaLinkReal = !isPlaceholder(WHATSAPP_GROUP_URL);
-      if (btnGrupo) {
-        if (usaLinkReal) {
-          btnGrupo.href = WHATSAPP_GROUP_URL;
-          btnGrupo.textContent = 'Entrar no grupo do WhatsApp →';
-        } else {
-          btnGrupo.href = CONTATO_WHATSAPP + '?text=' + CONTATO_TEXTO;
-          btnGrupo.textContent = 'Falar com a organização no WhatsApp →';
-        }
-      }
-      if (modalDemo) {
-        modalDemo.textContent = usaLinkReal
-          ? ''
-          : 'Modo demonstração: configure a URL do Apps Script e o link real do grupo em js/main.js antes de publicar.';
-      }
-      if (modal) {
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-      }
-      if (btnFecharModal) btnFecharModal.focus();
-    }
-
-    function fecharModal() {
-      if (!modal) return;
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      if (ultimoFoco) ultimoFoco.focus();
-    }
-
-    if (btnFecharModal) btnFecharModal.addEventListener('click', fecharModal);
-    if (modal) {
-      modal.addEventListener('click', function (e) { if (e.target === modal) fecharModal(); });
-    }
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) fecharModal();
-    });
-
-    // Envio
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!validar()) return;
-
-      ultimoFoco = document.activeElement;
-      const textoOriginal = btnSubmit ? btnSubmit.textContent : '';
-      if (btnSubmit) {
-        btnSubmit.disabled = true;
-        btnSubmit.textContent = 'Registrando sua inscrição...';
-      }
-
-      const payload = {
-        nome_completo: campos.nomeCompleto.value.trim(),
-        whatsapp: campos.whatsapp.value.trim(),
-        cidade_uf: campos.cidadeUf.value.trim(),
-        nivel_inicial: campos.nivelInicial.value,
-        aceite_regras: campos.aceiteRegras.checked ? 'SIM' : 'NAO',
-        data_hora_local: new Date().toISOString()
-      };
-
-      if (!isPlaceholder(GOOGLE_SCRIPT_URL)) {
-        try {
-          /* mode: 'no-cors' evita bloqueio do navegador em requisições
-             diretas ao Google Apps Script. A resposta não pode ser lida,
-             por isso a confirmação é exibida localmente. */
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-        } catch (err) {
-          console.warn('Não foi possível gravar no Apps Script:', err);
-        }
-      } else {
-        console.info('VIS SPHURA: URL do Apps Script não configurada — inscrição em modo demonstração.');
-      }
-
-      if (btnSubmit) {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = textoOriginal;
-      }
-      form.reset();
-      setErro('aceiteRegras', '');
-      abrirModal();
-    });
-  }
 })();
