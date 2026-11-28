@@ -10,6 +10,9 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 
 ```
 .
+├── CHECKLIST_PUBLICACAO.md     # Roteiro de validação após publicar
+├── deploy.py                  # Atalho: python deploy.py
+├── deploy_config.example.json # Modelo do arquivo local de configuração
 ├── index.html                 # Home
 ├── como-funciona.html         # Regulamento, progressão semanal, FAQ
 ├── premiacoes.html            # Trilha de conquistas + prévia do certificado
@@ -27,6 +30,10 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ├── google-apps-script/
 │   └── Codigo.gs              # Script para a Planilha Google
 ├── tools/gerar_pdfs.py        # Regera os PDFs a partir do conteúdo
+├── tools/publicar_github.py   # Publica no GitHub Pages (gh CLI)
+├── tools/deploy.py            # Commit + push + Pages para Rosceliomaster/vissphura
+├── tools/gerar_pacote_deploy.py # Gera vis_sphura_deploy_pack.zip compatível
+├── tools/validar_publicacao.py # Valida o site já publicado
 └── README.md
 ```
 
@@ -73,6 +80,59 @@ A aba `Cadastros_Aceite` é criada automaticamente pelo script no primeiro envio
 - **Certificado:** a prévia é gerada em canvas em `js/main.js`; o certificado oficial continua sendo emitido pela organização após a conferência do ciclo.
 - **Logotipo:** `assets/logo-vis-sphura.png` (arquivo original *Força e Forja Neon.png*) é usado no cabeçalho das páginas, na vitrine inicial, na página de premiações e como selo no certificado em canvas. Troque o arquivo mantendo esse nome para atualizar em todo o site.
 - **Paleta e tipografia:** variáveis no topo de `css/style.css`.
+
+## Publicar no GitHub Pages
+
+Pré-requisito: GitHub CLI autenticado (`gh auth login`). O script abaixo atualiza as URLs reais em `js/main.js`, faz o commit, cria o repositório, faz o push e ativa o Pages:
+
+```bash
+python tools/publicar_github.py \
+  --apps-script-url "https://script.google.com/macros/s/SEU_ID/exec" \
+  --whatsapp-url "https://chat.whatsapp.com/SEU_CONVITE"
+```
+
+Resultado: `https://SEU_USUARIO.github.io/vis-sphura/`. Para publicar em modo demonstração (sem as URLs), use `python tools/publicar_github.py --yes`. O script pede confirmação antes de publicar; use `--yes` para pular.
+
+### Fluxo pronto para o repositório `Rosceliomaster/vissphura`
+
+1. Autentique uma vez:
+
+```powershell
+gh auth login
+```
+
+2. Preencha `deploy_config.json` (arquivo local, **ignorado pelo Git**) com as duas URLs:
+
+```json
+{
+  "apps_script_url": "https://script.google.com/macros/s/SEU_ID/exec",
+  "whatsapp_url": "https://chat.whatsapp.com/SEU_CONVITE"
+}
+```
+
+3. Rode **um único comando** na raiz do projeto:
+
+```powershell
+python deploy.py
+```
+
+Ele faz commit do que estiver pendente, configura o `origin`, faz push da branch `main`, ativa o GitHub Pages e mostra a URL final `https://rosceliomaster.github.io/vissphura/`. Para pular a confirmação: `python deploy.py --yes`.
+
+Depois do deploy:
+
+```powershell
+python tools/validar_publicacao.py --url "https://rosceliomaster.github.io/vissphura/" --browser
+```
+
+Siga então o roteiro em `CHECKLIST_PUBLICACAO.md`.
+
+Se precisar de um pacote portátil para outra máquina, gere um a partir dos arquivos reais (nunca use pacotes genéricos com outro `js/main.js`):
+
+```powershell
+python tools/gerar_pacote_deploy.py
+```
+
+Isso cria `vis_sphura_deploy_pack.zip` com o JavaScript, o Apps Script e o deploy script **deste** projeto.
 
 ## Documentos oficiais
 

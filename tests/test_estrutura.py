@@ -18,6 +18,9 @@ HTML_FILES = [
     "midia-kit.html",
 ]
 ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
+    "CHECKLIST_PUBLICACAO.md",
+    "deploy.py",
+    "deploy_config.example.json",
     "css/style.css",
     "css/documentos.css",
     "js/main.js",
@@ -25,6 +28,10 @@ ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "assets/logo-vis-sphura.png",
     "google-apps-script/Codigo.gs",
     "tools/gerar_pdfs.py",
+    "tools/publicar_github.py",
+    "tools/deploy.py",
+    "tools/gerar_pacote_deploy.py",
+    "tools/validar_publicacao.py",
     "regulamento.pdf",
     "midia-kit.pdf",
     "README.md",
@@ -208,6 +215,9 @@ class TestEstrutura(unittest.TestCase):
         self.assertIn("não é patrocinadora", readme)
         self.assertIn("logo-vis-sphura.png", readme)
         self.assertIn("gerar_pdfs.py", readme)
+        self.assertIn("publicar_github.py", readme)
+        self.assertIn("validar_publicacao.py", readme)
+        self.assertIn("gerar_pacote_deploy.py", readme)
 
 
 if __name__ == "__main__":

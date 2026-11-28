@@ -1,0 +1,7 @@
+{
+  "apps_script_url": "",
+  "whatsapp_url": "",
+  "owner": "Rosceliomaster",
+  "repo": "vissphura",
+  "observacao": "Copie para deploy_config.json e preencha as duas URLs. O arquivo real é ignorado pelo Git e nunca vai para o repositório público."
+}

@@ -2,3 +2,10 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
+
+# Configuração local de deploy (contém links privados) — nunca enviar ao GitHub
+deploy_config.json
+
+# Pacote gerado (output, não é código-fonte)
+vis_sphura_deploy_pack/
+vis_sphura_deploy_pack.zip
