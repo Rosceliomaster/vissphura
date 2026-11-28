@@ -20,6 +20,7 @@ HTML_FILES = [
 ]
 ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "CHECKLIST_PUBLICACAO.md",
+    "DIVULGACAO_TREINO.md",
     "deploy.py",
     "deploy_config.example.json",
     "vercel.json",
@@ -239,6 +240,18 @@ class TestEstrutura(unittest.TestCase):
                 html = ler(nome)
                 self.assertIn('href="regulamento.html"', html)
                 self.assertIn('href="midia-kit.html"', html)
+
+    def test_textos_de_divulgacao(self):
+        texto = ler("DIVULGACAO_TREINO.md")
+        for trecho in (
+            "https://forms.gle/ifCJF1gzkNtdELmHA",
+            "https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw",
+            "https://vissphura.vercel.app",
+            "Dia XX - Seu Nome Completo",
+            "Criação e Copyright © Uracan Marketing Multimídia",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, texto)
 
     def test_readme_com_instrucoes(self):
         readme = ler("README.md")

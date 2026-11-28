@@ -11,6 +11,7 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ```
 .
 ├── CHECKLIST_PUBLICACAO.md     # Roteiro de validação após publicar
+├── DIVULGACAO_TREINO.md        # Textos de abertura do piloto de 30 dias
 ├── deploy.py                  # Atalho: python deploy.py
 ├── deploy_config.example.json # Modelo do arquivo local de configuração
 ├── vercel.json                # Configuração do deploy estático no Vercel
