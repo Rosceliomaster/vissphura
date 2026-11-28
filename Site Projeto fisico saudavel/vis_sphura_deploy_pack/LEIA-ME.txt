@@ -1,0 +1,41 @@
+VIS SPHURA — PACOTE DE DEPLOY COMPATÍVEL
+=========================================
+
+Este pacote foi gerado a partir dos arquivos REAIS do projeto, não de uma
+versão alternativa. Não substitua o js/main.js por versões genéricas.
+
+CONTEÚDO
+--------
+  deploy.py                  atalho na raiz -> python deploy.py
+  tools/deploy.py            commit + push + GitHub Pages
+  deploy_config.example.json modelo das URLs (copie para deploy_config.json)
+  js/main.js                 JavaScript real do site
+  Codigo.gs                  Apps Script real (aba Cadastros_Aceite)
+  .nojekyll                  necessário para GitHub Pages
+
+COMO USAR
+---------
+1) Extraia dentro de:
+   C:\Users\PC 2\Downloads\Site Projeto fisico saudavel
+   (arquivos idênticos serão apenas sobrescritos por cópias iguais)
+
+2) Autentique:
+   cd "C:\Users\PC 2\Downloads\Site Projeto fisico saudavel"
+   gh auth login
+
+3) Preencha deploy_config.json:
+   {
+     "apps_script_url": "https://script.google.com/macros/s/SEU_ID/exec",
+     "whatsapp_url": "https://chat.whatsapp.com/SEU_CONVITE"
+   }
+
+4) Rode:
+   python deploy.py
+
+O deploy usa o repositório Rosceliomaster/vissphura e publica em:
+   https://rosceliomaster.github.io/vissphura/
+
+O arquivo deploy_config.json está no .gitignore: as URLs nunca vão para o
+repositório público.
+
+Criação e Copyright © Uracan Marketing Multimídia — Fone: 11 98002-7861

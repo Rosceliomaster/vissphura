@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Premiações & Conquistas — VIS SPHURA</title>
+  <meta name="description" content="Trilha de conquistas do VIS SPHURA: 1 dia, 1 semana, 15 dias e 1 mês, com destaque para Bimestre, Trimestre, Semestre e Ano. Veja a prévia do Certificado de Participação e Vitória.">
+  <meta name="theme-color" content="#110e1b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="VIS SPHURA — página inicial">
+        <img class="brand__logo" src="assets/logo-vis-sphura.png" alt="VIS SPHURA — Força &amp; Forja Diária">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">&#9776;</button>
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="como-funciona.html">Como Funciona</a>
+        <a href="premiacoes.html" class="is-active" aria-current="page">Premiações</a>
+        <a href="patrocinadores.html">Patrocinadores</a>
+        <a class="btn btn--primary btn--sm" href="cadastro.html">Quero entrar &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" style="padding:70px 0 76px">
+      <span class="glow-orb glow-orb--a" aria-hidden="true"></span>
+      <div class="container" style="position:relative;z-index:2">
+        <span class="eyebrow">Cada marco conta uma história</span>
+        <h1 style="font-size:clamp(2.2rem,5vw,3.5rem)">Sua conquista <em>tem selo, nome e data.</em></h1>
+        <p class="hero__lead">Do primeiro vídeo ao Ano completo: cada etapa da trilha é registrada, comemorada e reconhecida. O piloto de 30 dias é o começo — não o limite.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="cadastro.html">Começar o piloto &rarr;</a>
+          <a class="btn btn--ghost" href="#certificado">Ver certificado</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Piloto -->
+    <section class="section">
+      <div class="container">
+        <div class="center reveal">
+          <span class="eyebrow">Piloto de 30 dias</span>
+          <h2 class="section-title">A escala que <span>transforma rotina em resultado.</span></h2>
+          <p class="section-sub">Quatro marcos iniciais, cada um com sua cor e seu significado. Pequeno no começo, impossível de ignorar no fim.</p>
+        </div>
+        <div class="track">
+          <article class="milestone milestone--dia reveal"><div class="milestone__seal">1<br>DIA</div><h3>O começo</h3><p>Lilás suave: você apareceu e enviou o vídeo do Dia 01.</p></article>
+          <article class="milestone milestone--semana reveal"><div class="milestone__seal">1<br>SEMANA</div><h3>A semana</h3><p>Lilás vibrante: consistência dentro da meta definida.</p></article>
+          <article class="milestone milestone--15 reveal"><div class="milestone__seal">15<br>DIAS</div><h3>Ametista</h3><p>Lavanda intensa: metade do ciclo com carga e volume evoluindo.</p></article>
+          <article class="milestone milestone--mes reveal"><div class="milestone__seal">1<br>MÊS</div><h3>O ciclo fechado</h3><p>Roxo violeta: certificado, medalha eletrônica e premiações.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Longo prazo -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="center reveal" style="margin-bottom:40px">
+          <span class="eyebrow">Além dos 30 dias</span>
+          <h2 class="section-title">Aqui o destaque <span>é maior.</span></h2>
+          <p class="section-sub">Bimestre, Trimestre, Semestre e Ano recebem mais ênfase visual: são os marcos de quem transformou um desafio em jeito de viver.</p>
+        </div>
+        <div class="grid grid--4">
+          <article class="milestone milestone--longo milestone--bimestre reveal"><div class="milestone__seal">2<br>MESES</div><h3>Bimestre</h3><p>Violeta profundo: a rotina ganha raiz.</p></article>
+          <article class="milestone milestone--longo milestone--trimestre reveal"><div class="milestone__seal">3<br>MESES</div><h3>Trimestre</h3><p>Terracota intenso: três meses de presença consecutiva.</p></article>
+          <article class="milestone milestone--longo milestone--semestre reveal"><div class="milestone__seal">6<br>MESES</div><h3>Semestre</h3><p>Prata e azul-marinho: meio ano de forja sem interromper.</p></article>
+          <article class="milestone milestone--longo milestone--ano reveal"><div class="milestone__seal">1<br>ANO</div><h3>Ano</h3><p>Preto de alto contraste: o selo máximo da trilha.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificado -->
+    <section class="section" id="certificado">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:36px">
+          <span class="eyebrow">Certificado de Participação e Vitória</span>
+          <h2 class="section-title">O seu nome, <span>sua vitória, seu papel.</span></h2>
+          <p class="section-sub">Ao concluir os 30 dias dentro dos critérios, você recebe o certificado do ciclo de 1 mês e a medalha eletrônica — ambos gratuitos. Teste a prévia abaixo digitando seu nome.</p>
+        </div>
+        <div class="cert-wrap">
+          <div class="cert-preview reveal">
+            <canvas id="certCanvas" width="1200" height="850" role="img" aria-label="Prévia do Certificado de Participação e Vitória do VIS SPHURA"></canvas>
+          </div>
+          <div class="cert-form reveal">
+            <img class="cert-form__logo" src="assets/logo-vis-sphura.png" alt="Logotipo VIS SPHURA — Força &amp; Forja Diária">
+            <label for="certNome">Nome para o certificado</label>
+            <input id="certNome" type="text" maxlength="60" placeholder="Seu nome completo" autocomplete="name">
+            <button class="btn btn--primary btn--block" id="btnCertDownload" type="button">Baixar prévia do certificado</button>
+            <button class="btn btn--ghost btn--block" id="btnCertAtualizar" type="button" style="margin-top:12px">Atualizar prévia</button>
+            <p class="small">Prévia ilustrativa. O certificado oficial é emitido pela organização após a conferência do ciclo na planilha de controle.</p>
+            <div class="divider" style="margin:28px 0"></div>
+            <h3 style="margin:0 0 12px">Medalha eletrônica vs. física</h3>
+            <div class="card card--flat" style="padding:20px;margin-bottom:12px">
+              <span class="tag">Grátis</span>
+              <p><strong class="text-strong">Medalha eletrônica:</strong> enviada em formato digital junto com o certificado. Sem custo.</p>
+            </div>
+            <div class="card card--flat" style="padding:20px">
+              <span class="tag">Opcional</span>
+              <p><strong class="text-strong">Medalha física:</strong> você paga apenas custo de produção, frete e margem prevista. Nada é cobrado para participar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="center reveal">
+          <span class="eyebrow">Premiações do ciclo</span>
+          <h2 class="section-title">Reconhecimento que <span>chega às mãos.</span></h2>
+          <p class="section-sub">Livros, suplementos e itens de parceiros fazem parte da vitrine de premiações do piloto. A distribuição segue o regulamento e a confirmação dos dias na planilha de controle.</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card prize reveal"><div class="prize__emoji" aria-hidden="true">&#128218;</div><h3>Livros</h3><p>Para continuar forte também na leitura.</p></article>
+          <article class="card prize reveal"><div class="prize__emoji" aria-hidden="true">&#129368;</div><h3>Suplementos</h3><p>Apoio de parceiros para a rotina de treino.</p></article>
+          <article class="card prize reveal"><div class="prize__emoji" aria-hidden="true">&#127873;</div><h3>Brindes e cupons</h3><p>Benefícios cedidos pelos apoiadores do projeto.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <h2>O selo do Dia 01 <span class="text-lilac">já pode ser seu.</span></h2>
+          <p>Inscreva-se, entre no grupo e comece hoje. A trilha inteira começa com um vídeo de 15 segundos.</p>
+          <a class="btn btn--primary" href="cadastro.html">Quero começar &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="VIS SPHURA — página inicial">
+            <span class="brand__mark" aria-hidden="true">VS</span>
+            <span class="brand__name">VIS SPHURA<span class="brand__sub">Força &amp; Forja Diária</span></span>
+          </a>
+          <p style="margin-top:16px;max-width:320px">Um projeto de forja diária, gratuito para quem participa e aberto a quem quer apoiar.</p>
+        </div>
+        <div><h4>Navegue</h4><ul><li><a href="index.html">Início</a></li><li><a href="como-funciona.html">Como Funciona</a></li><li><a href="premiacoes.html">Premiações &amp; Conquistas</a></li><li><a href="cadastro.html">Cadastro</a></li><li><a href="patrocinadores.html">Patrocinadores</a></li></ul></div>
+        <div><h4>Importante</h4><ul><li><a href="regulamento.html">Regulamento completo</a></li><li><a href="midia-kit.html">Mídia kit comercial</a></li><li><a href="como-funciona.html#regras">Regulamento do piloto</a></li><li><a href="como-funciona.html#uso-imagem">Uso de imagem</a></li><li><a href="como-funciona.html#seguranca">Segurança física</a></li><li><a href="#certificado">Certificado e medalhas</a></li></ul></div>
+        <div><h4>Fale com a organização</h4><ul><li><a href="https://wa.me/5511980027861" target="_blank" rel="noopener">WhatsApp: 11 98002-7861</a></li><li><a href="patrocinadores.html#seja-patrocinador">Quero patrocinar</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> VIS SPHURA — Força &amp; Forja Diária. Todos os direitos reservados.</span>
+        <span class="credit">Criação e Copyright © <a href="https://wa.me/5511980027861" target="_blank" rel="noopener">Uracan Marketing Multimídia</a> — Fone: 11 98002-7861</span>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="sponsor-bar" aria-label="Espaço de patrocínios especiais">
+    <div class="sponsor-bar__inner">
+      <span class="sponsor-bar__label">Patrocínios Especiais</span>
+      <div class="sponsor-bar__slots">
+        <span class="sponsor-slot">Sua marca aqui · Cota Especial</span>
+        <span class="sponsor-slot">Sua marca aqui · Cota Ouro</span>
+        <span class="sponsor-slot">Sua marca aqui · Cota Prata</span>
+      </div>
+      <div class="sponsor-bar__credit"><strong>VIS SPHURA</strong><span>Força &amp; Forja Diária</span></div>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
