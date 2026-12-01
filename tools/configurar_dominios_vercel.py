@@ -68,7 +68,10 @@ def mensagem_erro(status, dados):
     if status == 401:
         return "Token inválido ou expirado (VERCEL_TOKEN)."
     if status == 403:
-        return "Sem permissão: o token precisa de escopo de projetos/domínios."
+        return (
+            "Sem permissão: crie o token com escopo de Projects e Domains "
+            "(ou 'Full Account') em Vercel -> Settings -> Tokens."
+        )
     if status == 404:
         return "Projeto ou domínio não encontrado na Vercel."
     if status == 429:
@@ -88,7 +91,16 @@ def main():
     if not token:
         raise SystemExit(
             "ERRO: defina VERCEL_TOKEN no ambiente antes de rodar.\n"
-            "  PowerShell: $env:VERCEL_TOKEN = 'seu_token_aqui'"
+            "  PowerShell: $env:VERCEL_TOKEN = '<token real da Vercel>'"
+        )
+    if token.lower() in {
+        "seu_token_aqui", "your_token_here", "coloque_seu_token",
+        "seu-token", "token", "xxx", "abc123",
+    }:
+        raise SystemExit(
+            'ERRO: você usou o texto literal de exemplo como token.\n'
+            'Substitua por um token real: Vercel -> Settings -> Tokens -> Create Token.\n'
+            'Dê escopo de Projects e Domains (ou Full Account) e nunca cole o token neste repositório.'
         )
 
     params = {"teamId": args.team_id, "slug": args.slug}

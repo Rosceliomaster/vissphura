@@ -340,6 +340,7 @@ class TestEstrutura(unittest.TestCase):
         for trecho in (
             "VERCEL_TOKEN", "/v10/projects/", "/verify", "redirectStatusCode",
             "vissphura.com.br", "vissphura.com", "--yes", "--team-id",
+            "texto literal de exemplo", "escopo de Projects e Domains",
         ):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, script)
