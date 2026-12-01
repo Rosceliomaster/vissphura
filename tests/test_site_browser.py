@@ -191,6 +191,7 @@ class TestSiteBrowser(unittest.TestCase):
             "cadastro.html": "Inscrição Oficial",
             "patrocinadores.html": "Patrocinadores",
             "corrida.html": "Vis a Vis",
+            "diagnostico.html": "Diagnóstico de Forja",
             "regulamento.html": "Regulamento",
             "midia-kit.html": "Mídia Kit",
         }
@@ -231,6 +232,29 @@ class TestSiteBrowser(unittest.TestCase):
         )
         self.assertTrue(any("forms.gle/" in link for link in forms))
         self.assertTrue(self.driver.is_visible("iframe"))
+
+    def test_diagnostico_gera_e_salva_ciclo(self):
+        self.driver.goto(self.url("diagnostico.html"))
+        self.assertTrue(self.driver.is_visible("#btnCalcular"))
+        self.driver.fill("#diagNome", "Teste Diagnostico")
+        self.driver.fill("#diagWhatsapp", "11980027861")
+        self.driver.fill("#diagIdade", "30")
+        self.driver.fill("#diagAltura", "175")
+        self.driver.fill("#diagPeso", "74")
+        self.driver.fill("#diagCintura", "82")
+        self.driver.select("#diagModalidade", "musculacao")
+        self.driver.select("#diagNivel", "iniciante")
+        for q in ("q1", "q2", "q3"):
+            self.driver.check('input[name="%s"][value="meso"]' % q)
+        self.driver.click("#btnCalcular")
+        time.sleep(0.3)
+        self.assertTrue(self.driver.is_visible("#resultado"))
+        self.assertTrue(self.driver.is_visible("#planilha"))
+        biotipo = self.driver.get_text(".diag-biotipo")
+        self.assertTrue(any(n in biotipo for n in ("Ectomorfo", "Mesomorfo", "Endomorfo")))
+        self.driver.click("#btnSalvarCiclo")
+        time.sleep(0.2)
+        self.assertIn("Abrir Ficha", self.driver.get_text("#diagHistorico"))
 
     def test_botoes_de_inscricao_em_todas_as_paginas(self):
         for pagina in ("index.html", "como-funciona.html", "premiacoes.html",

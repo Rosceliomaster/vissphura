@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnóstico de Forja — VIS SPHURA</title>
+  <meta name="description" content="Descubra seu biotipo, gere um plano de treino de 4 semanas e evolua ciclo após ciclo no VIS SPHURA.">
+  <meta name="theme-color" content="#110e1b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/diagnostico.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="VIS SPHURA — página inicial">
+        <img class="brand__logo" src="assets/logo-vis-sphura.png" alt="VIS SPHURA — Força &amp; Forja Diária">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">&#9776;</button>
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="como-funciona.html">Como Funciona</a>
+        <a href="premiacoes.html">Premiações</a>
+        <a href="corrida.html">Vis a Vis Corrida</a>
+        <a href="diagnostico.html" class="is-active" aria-current="page">Diagnóstico de Forja</a>
+        <a href="patrocinadores.html">Patrocinadores</a>
+        <a class="btn btn--primary btn--sm" data-forms-link href="https://forms.gle/ifCJF1gzkNtdELmHA" target="_blank" rel="noopener">Quero entrar &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" style="padding:56px 0 62px">
+      <span class="glow-orb glow-orb--a" aria-hidden="true"></span>
+      <div class="container" style="position:relative;z-index:2">
+        <span class="eyebrow">Ferramenta gratuita · VIS SPHURA</span>
+        <h1 style="font-size:clamp(2.1rem,5vw,3.4rem)">DIAGNÓSTICO DE <em>FORJA</em></h1>
+        <p class="hero__lead">Descubra seu biotipo em menos de 1 minuto, gere sua planilha semanal e mensal personalizada e evolua ciclo após ciclo.</p>
+        <p class="hero__note"><span class="dot" aria-hidden="true"></span> Sem cadastro obrigatório · histórico salvo no seu navegador · pronto para imprimir em A4</p>
+      </div>
+    </section>
+
+    <div class="container diag-shell">
+      <!-- 1. Identificação -->
+      <section class="diag-card" id="identificacao">
+        <div class="diag-head">
+          <span class="diag-step">01</span>
+          <div>
+            <h2>Identificação do atleta</h2>
+            <p>Nome e WhatsApp são usados apenas como chave do seu histórico neste navegador.</p>
+          </div>
+        </div>
+        <div class="diag-grid">
+          <div class="field">
+            <label for="diagNome">Nome completo</label>
+            <input id="diagNome" type="text" placeholder="Seu nome completo" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="diagWhatsapp">WhatsApp</label>
+            <input id="diagWhatsapp" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="diagModalidade">Modalidade</label>
+            <select id="diagModalidade">
+              <option value="musculacao">Musculação</option>
+              <option value="calistenia">Calistenia</option>
+              <option value="aerobico">Aeróbico</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="diagNivel">Nível atual</label>
+            <select id="diagNivel">
+              <option value="iniciante">Iniciante</option>
+              <option value="intermediario">Intermediário</option>
+              <option value="avancado">Avançado</option>
+            </select>
+          </div>
+        </div>
+        <div class="diag-actions">
+          <button class="btn btn--ghost btn--sm" id="btnBuscarHistorico" type="button">Buscar meu histórico</button>
+          <button class="btn btn--ghost btn--sm" id="btnCarregarUltimo" type="button">Carregar última planilha salva</button>
+          <button class="btn btn--ghost btn--sm" id="btnExportar" type="button">Exportar JSON</button>
+          <button class="btn btn--ghost btn--sm" id="btnExportarCSV" type="button">Exportar CSV</button>
+          <label class="btn btn--ghost btn--sm" for="fileImportar">Importar JSON</label>
+          <input id="fileImportar" type="file" accept="application/json,.json" hidden>
+        </div>
+        <div class="diag-historico" id="diagHistorico" hidden></div>
+        <p class="diag-status" id="diagStatus" hidden aria-live="polite"></p>
+      </section>
+
+      <!-- 2. Questionário -->
+      <section class="diag-card" id="questionario">
+        <div class="diag-head">
+          <span class="diag-step">02</span>
+          <div>
+            <h2>Questionário de biotipo</h2>
+            <p>Dados rápidos + 3 perguntas objetivas. Preencha com calma — não existe resposta “certa”.</p>
+          </div>
+        </div>
+
+        <h3 class="diag-subtitle">Dados base</h3>
+        <div class="diag-grid">
+          <div class="field">
+            <label for="diagSexo">Sexo</label>
+            <select id="diagSexo">
+              <option value="masculino">Masculino</option>
+              <option value="feminino">Feminino</option>
+            </select>
+          </div>
+          <div class="field"><label for="diagIdade">Idade</label><input id="diagIdade" type="number" min="12" max="100" placeholder="Ex.: 32"></div>
+          <div class="field"><label for="diagAltura">Altura (cm)</label><input id="diagAltura" type="number" min="120" max="230" step="0.1" placeholder="Ex.: 175"></div>
+          <div class="field"><label for="diagPeso">Peso (kg)</label><input id="diagPeso" type="number" min="30" max="250" step="0.1" placeholder="Ex.: 74"></div>
+          <div class="field"><label for="diagPunho">Circunferência do punho (cm) <span class="small">opcional</span></label><input id="diagPunho" type="number" min="10" max="30" step="0.1" placeholder="Ex.: 17"></div>
+          <div class="field">
+            <label for="diagDedos">Teste dos dedos</label>
+            <select id="diagDedos">
+              <option value="">Selecione...</option>
+              <option value="folga">Dedos se sobrepõem com folga</option>
+              <option value="tocam">Dedos apenas se tocam</option>
+              <option value="alcancam">Dedos não se alcançam</option>
+            </select>
+          </div>
+          <div class="field"><label for="diagCintura">Cintura na altura do umbigo (cm)</label><input id="diagCintura" type="number" min="50" max="200" step="0.1" placeholder="Ex.: 82"></div>
+        </div>
+
+        <h3 class="diag-subtitle">Perguntas objetivas</h3>
+        <div class="diag-perguntas">
+          <fieldset>
+            <legend>1. Proporção estrutural ombros × quadril</legend>
+            <label><input type="radio" name="q1" value="ecto"> A — Ombros estreitos, tronco fino e membros mais longos</label>
+            <label><input type="radio" name="q1" value="meso"> B — Ombros mais largos que cintura/quadril, estrutura em “V”</label>
+            <label><input type="radio" name="q1" value="endo"> C — Cintura e quadril mais largos, estrutura compacta</label>
+          </fieldset>
+          <fieldset>
+            <legend>2. Resposta ao peso e à alimentação</legend>
+            <label><input type="radio" name="q2" value="ecto"> A — Quase não ganho peso; se descuidar, perco rápido</label>
+            <label><input type="radio" name="q2" value="meso"> B — Ganho um pouco, mas ajusto rápido quando treino e como bem</label>
+            <label><input type="radio" name="q2" value="endo"> C — Ganho peso/gordura abdominal com facilidade</label>
+          </fieldset>
+          <fieldset>
+            <legend>3. Resposta ao treino / esforço</legend>
+            <label><input type="radio" name="q3" value="ecto"> A — Ganho resistência, mas demoro para ganhar volume</label>
+            <label><input type="radio" name="q3" value="meso"> B — Ganho força, tônus e definição com boa resposta</label>
+            <label><input type="radio" name="q3" value="endo"> C — Ganho força e volume rápido, definição demora mais</label>
+          </fieldset>
+        </div>
+
+        <p class="diag-erro" id="diagErro" role="alert" aria-live="polite"></p>
+        <div class="diag-actions">
+          <button class="btn btn--primary" id="btnCalcular" type="button">Calcular biotipo e gerar treino</button>
+          <button class="btn btn--ghost" id="btnLimpar" type="button">Limpar campos</button>
+        </div>
+      </section>
+
+      <!-- 3. Resultado -->
+      <section class="diag-card" id="resultado" hidden>
+        <div class="diag-head">
+          <span class="diag-step">03</span>
+          <div><h2>Seu biotipo</h2><p>Resultado orientativo — ele ajusta o treino, não define você.</p></div>
+        </div>
+        <div id="diagResultado"></div>
+      </section>
+
+      <!-- 4. Feedback do ciclo -->
+      <section class="diag-card" id="feedback" hidden>
+        <div class="diag-head">
+          <span class="diag-step">04</span>
+          <div><h2>Reformulação do próximo ciclo</h2><p>Use o que aconteceu no último mês para ajustar volume, descanso e variações.</p></div>
+        </div>
+        <div class="diag-grid">
+          <div class="field">
+            <label for="diagFrequencia">Frequência cumprida no último mês</label>
+            <select id="diagFrequencia">
+              <option value="baixa">Menos de 60%</option>
+              <option value="media" selected>60% a 85%</option>
+              <option value="alta">Acima de 85%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="diagPSE">Percepção de esforço (PSE 1 a 10)</label>
+            <input id="diagPSE" type="number" min="1" max="10" value="6">
+          </div>
+          <div class="field">
+            <label for="diagDor">Houve dor ou limitação articular?</label>
+            <select id="diagDor">
+              <option value="nao">Não</option>
+              <option value="sim">Sim</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="diagRegiao">Qual região? <span class="small">opcional</span></label>
+            <input id="diagRegiao" type="text" placeholder="Ex.: ombro direito">
+          </div>
+        </div>
+        <div class="diag-actions">
+          <button class="btn btn--primary" id="btnProximoCiclo" type="button">Gerar próximo ciclo com base nos últimos treinos</button>
+          <button class="btn btn--ghost" id="btnSalvarCiclo" type="button">Salvar ciclo no histórico</button>
+          <button class="btn btn--ghost" id="btnNovoCiclo" type="button">Iniciar novo ciclo</button>
+        </div>
+      </section>
+
+      <!-- 5. Planilha -->
+      <section class="diag-card" id="planilha" hidden>
+        <div class="diag-head">
+          <span class="diag-step">05</span>
+          <div><h2>Planilha de treino — 4 semanas</h2><p>Progressão ciclo a ciclo, com controle dos 30 dias e espaço para anotações.</p></div>
+        </div>
+        <div class="diag-tabs" id="diagTabs" role="tablist"></div>
+        <div id="diagPlano" class="print-area"></div>
+        <div class="diag-actions no-print">
+          <button class="btn btn--primary" id="btnImprimir" type="button">Imprimir / Salvar PDF (A4)</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="VIS SPHURA — página inicial">
+            <span class="brand__mark" aria-hidden="true">VS</span>
+            <span class="brand__name">VIS SPHURA<span class="brand__sub">Força &amp; Forja Diária</span></span>
+          </a>
+          <p style="margin-top:16px;max-width:320px">Ferramenta de diagnóstico e planilha de treino do VIS SPHURA.</p>
+        </div>
+        <div><h4>Navegue</h4><ul><li><a href="index.html">Início</a></li><li><a href="como-funciona.html">Como Funciona</a></li><li><a href="premiacoes.html">Premiações</a></li><li><a href="corrida.html">Vis a Vis Corrida</a></li><li><a href="diagnostico.html">Diagnóstico de Forja</a></li><li><a href="patrocinadores.html">Patrocinadores</a></li></ul></div>
+        <div><h4>Importante</h4><ul><li><a href="regulamento.html">Regulamento completo</a></li><li><a href="midia-kit.html">Mídia kit comercial</a></li><li><a href="cadastro.html">Inscrição</a></li><li><a href="como-funciona.html#seguranca">Segurança física</a></li><li><a href="como-funciona.html#uso-imagem">Uso de imagem</a></li></ul></div>
+        <div><h4>Fale com a organização</h4><ul><li><a href="https://wa.me/5511980027861" target="_blank" rel="noopener">WhatsApp: 11 98002-7861</a></li><li><a data-grupo-link href="https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw" target="_blank" rel="noopener">Comunidade do treino diário</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> VIS SPHURA — Força &amp; Forja Diária. Todos os direitos reservados.</span>
+        <span class="credit">Criação e Copyright © <a href="https://wa.me/5511980027861" target="_blank" rel="noopener">Uracan Marketing Multimídia</a> — Fone: 11 98002-7861</span>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="sponsor-bar" aria-label="Espaço de patrocínios especiais">
+    <div class="sponsor-bar__inner">
+      <span class="sponsor-bar__label">Patrocínios Especiais</span>
+      <div class="sponsor-bar__slots">
+        <a class="sponsor-slot" href="patrocinadores.html">Sua marca aqui · Patrocínios Especiais &rarr;</a>
+      </div>
+      <div class="sponsor-bar__credit"><strong>VIS SPHURA</strong><span>Força &amp; Forja Diária</span></div>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+  <script src="js/diagnostico.js"></script>
+</body>
+</html>

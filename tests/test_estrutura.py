@@ -15,6 +15,7 @@ HTML_FILES = [
     "cadastro.html",
     "patrocinadores.html",
     "corrida.html",
+    "diagnostico.html",
     "regulamento.html",
     "midia-kit.html",
 ]
@@ -169,6 +170,35 @@ class TestEstrutura(unittest.TestCase):
         self.assertIn("modalidade", gs)
         self.assertIn("nivel_corrida", gs)
         self.assertIn("app_principal", gs)
+
+    def test_diagnostico_de_forja(self):
+        html = ler("diagnostico.html")
+        for trecho in (
+            "DIAGNÓSTICO DE",
+            "Musculação", "Calistenia", "Aeróbico",
+            "btnCalcular", "btnProximoCiclo", "btnSalvarCiclo",
+            "btnExportar", "btnExportarCSV", "fileImportar", "btnImprimir",
+            "Limpar campos", "css/diagnostico.css", "js/diagnostico.js",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, html)
+
+        js = ler("js/diagnostico.js")
+        for trecho in (
+            "Ectomorfo", "Mesomorfo", "Endomorfo",
+            "Supino reto", "Barra fixa", "Fartlek",
+            "function calcularBiotipo", "function gerarPlano",
+            "localStorage.setItem", "window.print()",
+            "vis_sphura_diag_", "30", "q1", "q2", "q3",
+            "function exportarCSV", "function validarImportacao",
+            "Abrir Ficha", "Sim, confirmar", "text/csv;charset=utf-8",
+        ):
+            with self.subTest(js=trecho):
+                self.assertIn(trecho, js)
+
+        css = ler("css/diagnostico.css")
+        self.assertIn("@media print", css)
+        self.assertIn("A4", css)
 
     def test_politica_medalha_fisica_opcional(self):
         premiacoes = ler("premiacoes.html")

@@ -20,6 +20,8 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ├── premiacoes.html            # Trilha de conquistas + prévia do certificado
 ├── cadastro.html              # Inscrição oficial via Google Forms (iframe)
 ├── corrida.html               # Vis a Vis — Dia a Dia de Corrida
+├── diagnostico.html           # Diagnóstico de Forja (biotipo + ficha mensal)
+├── docs/supabase-forja.sql    # Schema opcional para persistência futura
 ├── patrocinadores.html        # Página dedicada + cotas + mídia kit
 ├── regulamento.html           # Regulamento completo (editável, imprime em PDF)
 ├── midia-kit.html             # Mídia kit comercial de 1 página
@@ -84,6 +86,12 @@ O arquivo `google-apps-script/Codigo.gs` permanece como referência/backup: se u
 - **Certificado:** a prévia é gerada em canvas em `js/main.js`; o certificado oficial continua sendo emitido pela organização após a conferência do ciclo.
 - **Logotipo:** `assets/logo-vis-sphura.png` (arquivo original *Força e Forja Neon.png*) é usado no cabeçalho das páginas, na vitrine inicial, na página de premiações e como selo no certificado em canvas. Troque o arquivo mantendo esse nome para atualizar em todo o site.
 - **Paleta e tipografia:** variáveis no topo de `css/style.css`.
+
+## Diagnóstico de Forja
+
+`diagnostico.html` calcula o biotipo (Ectomorfo, Mesomorfo, Endomorfo e mistos), gera 4 semanas de treino para Musculação, Calistenia ou Aeróbico, reformula o ciclo a partir do feedback e imprime uma ficha A4 limpa (`css/diagnostico.css`).
+
+O histórico fica no `localStorage` do navegador, com chave por nome + WhatsApp, e pode ser exportado/importado em JSON para troca de dispositivo. Para sincronização em nuvem no futuro, `docs/supabase-forja.sql` traz a tabela `forja_ciclos` pronta para um backend (por exemplo, Next.js com `/api/forja`) — isso exigiria migrar o site para um framework com rotas de servidor, o que não é necessário no fluxo estático atual.
 
 ## Publicar no Vercel (fluxo atual)
 
