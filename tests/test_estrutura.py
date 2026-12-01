@@ -175,8 +175,8 @@ class TestEstrutura(unittest.TestCase):
         self.assertIn("Medalha eletrônica", premiacoes)
         self.assertIn("Medalha física", premiacoes)
         self.assertIn("custo de produção", premiacoes)
-        self.assertIn("frete", premiacoes)
-        self.assertIn("margem", premiacoes)
+        self.assertIn("envio", premiacoes)
+        self.assertIn("taxa operacional", premiacoes)
         self.assertIn("gratuitos", premiacoes.lower())
 
     def test_marcos_do_piloto_e_do_longo_prazo(self):
@@ -214,6 +214,32 @@ class TestEstrutura(unittest.TestCase):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, gs)
         self.assertIn("Criação e Copyright © Uracan Marketing Multimídia", gs)
+
+    def test_navegacao_padronizada(self):
+        for nome in HTML_FILES:
+            with self.subTest(pagina=nome):
+                html = ler(nome)
+                for rotulo in ("Início", "Como Funciona", "Premiações",
+                               "Vis a Vis Corrida", "Patrocinadores"):
+                    self.assertIn(rotulo, html)
+                self.assertNotIn("Premiações &amp; Conquistas", html)
+                self.assertNotIn('<li><a href="cadastro.html">Cadastro</a></li>', html)
+
+    def test_home_enxuta_e_trilha_unica(self):
+        html = ler("index.html")
+        for trecho in (
+            "Fase 1 · Piloto de 30 dias",
+            "Fase 2 · Jornada estendida",
+            "até 23h59",
+            "Dia XX - Nome Completo",
+            "não entra na contagem",
+            "comprovação complementar",
+            "taxa operacional",
+            "&#128170;",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, html)
+        self.assertEqual(html.count('class="track"'), 1, "Trilha duplicada na home")
 
     def test_documentos_oficiais(self):
         regulamento = ler("regulamento.html")

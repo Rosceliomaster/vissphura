@@ -733,6 +733,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: rgba(255,255,255,.03);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+a.sponsor-slot { color: var(--lilac-light); transition: background .2s ease, border-color .2s ease; }
+a.sponsor-slot:hover { background: rgba(192,132,252,.12); border-color: var(--lilac); }
+
 .sponsor-bar__credit { font-size: .75rem; color: var(--muted); text-align: right; }
 .sponsor-bar__credit strong { color: #fff; display: block; font-size: .8rem; }
 .sponsor-bar__credit a { color: var(--lilac-light); }

@@ -119,7 +119,7 @@ def gerar_regulamento():
         ("1. Do projeto e da gratuidade", [
             "1.1. O VIS SPHURA — Força &amp; Forja Diária é um programa <b>gratuito</b> de treino com acompanhamento real por grupo de WhatsApp, no qual os participantes enviam vídeos curtos diários e são reconhecidos ao longo de uma trilha de marcos.",
             "1.2. São gratuitos: o cadastro, os treinos, o acesso ao grupo, o acompanhamento, a medalha eletrônica, o Certificado de Participação e Vitória e a participação nas premiações previstas.",
-            "1.3. A medalha física é <b>opcional</b>: quem opta por ela paga apenas custo de produção, frete e margem prevista. Nenhum valor é exigido para participar.",
+            "1.3. A medalha física é <b>opcional</b>: quem opta por ela paga apenas custo de produção, envio e taxa operacional. Nenhum valor é exigido para participar.",
             "1.4. O projeto não se vincula a empresas como marca principal. Parceiros entram apenas como apoio ou patrocínio, em espaço próprio.",
         ]),
         ("2. Da inscrição e do aceite obrigatório", [
@@ -131,7 +131,7 @@ def gerar_regulamento():
         ("3. Da validação diária por vídeo", [
             "3.1. Para que o dia seja computado, o participante envia <b>um vídeo de 15 a 45 segundos</b> no grupo dentro do prazo diário estabelecido nos avisos oficiais.",
             "3.2. O vídeo mostra o desafio proposto, com adaptação ao nível do participante, e usa a legenda padrão: <b>Dia XX - Nome Completo</b> (ex.: Dia 01 - Ana Maria da Silva).",
-            "3.3. Google Fit ou aplicativo semelhante é apoio complementar, nunca substituto obrigatório do vídeo.",
+            "3.3. Google Fit ou aplicativo semelhante serve como comprovação complementar de tempo e distância, nunca substitui o vídeo. O prazo termina às 23h59; se o dia for perdido, ele não entra na contagem e a consistência recomeça no dia seguinte.",
             "3.4. A conferência é feita pela organização a partir do envio no prazo, com registro na aba de controle do ciclo.",
         ]),
         ("4. Da escada de marcos do piloto", [
@@ -180,7 +180,7 @@ def gerar_regulamento():
         ]),
         ("10. Do certificado e das medalhas", [
             "10.1. Ao concluir os 30 dias, o participante recebe o <b>Certificado de Participação e Vitória</b> e a <b>medalha eletrônica</b>, gratuitos.",
-            "10.2. A medalha física é opcional e custeada à parte (produção, frete e margem).",
+            "10.2. A medalha física é opcional e custeada à parte (produção, envio e taxa operacional).",
             "10.3. A emissão oficial é feita após conferência na aba <b>Premiacao_Certificados</b>; a prévia do site é ilustrativa.",
         ]),
         ("11. Do controle e do longo prazo", [
