@@ -177,7 +177,10 @@ class TestEstrutura(unittest.TestCase):
             "DIAGNÓSTICO DE",
             "Musculação", "Calistenia", "Aeróbico",
             "btnCalcular", "btnProximoCiclo", "btnSalvarCiclo",
-            "btnExportar", "btnExportarCSV", "fileImportar", "btnImprimir",
+            "btnBuscarHistorico", "fileImportar", "btnSalvarPdf",
+            "btnSalvarBackup", "btnExportarCSV", "btnApagarMemoria",
+            "Abrir minha ficha salva", "Restaurar cópia",
+            "Salvar Ficha em PDF", "Salvar cópia (Backup)", "Apagar memória",
             "Limpar campos", "css/diagnostico.css", "js/diagnostico.js",
         ):
             with self.subTest(trecho=trecho):
@@ -191,7 +194,8 @@ class TestEstrutura(unittest.TestCase):
             "localStorage.setItem", "window.print()",
             "vis_sphura_diag_", "30", "q1", "q2", "q3",
             "function exportarCSV", "function validarImportacao",
-            "Abrir Ficha", "Sim, confirmar", "text/csv;charset=utf-8",
+            "Abrir Ficha", "Confirmar exclusão?", "text/csv;charset=utf-8",
+            "function salvarPdf", "document.title", "window.print()",
         ):
             with self.subTest(js=trecho):
                 self.assertIn(trecho, js)

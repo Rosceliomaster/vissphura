@@ -470,19 +470,7 @@
         return '<li><span>Ciclo ' + h.ciclo + ' — ' + esc(h.modalidadeTitulo) + ' — ' + esc(h.biotipo) +
           ' — ' + esc(h.criadoEm) + '</span> <button type="button" class="btn btn--ghost btn--sm" data-ciclo="' +
           i + '">Abrir Ficha</button></li>';
-      }).join('') + '</ul><p>Selecione qualquer ciclo para revisar ou imprimir a ficha correspondente.</p>' +
-      '<div class="diag-historico-acoes"><button type="button" class="btn btn--ghost btn--sm" id="btnHistCSV">Exportar CSV</button>' +
-      '<button type="button" class="btn btn--ghost btn--sm" id="btnHistLimpar">Limpar histórico</button></div>';
-
-    box.querySelector('#btnHistCSV').addEventListener('click', exportarCSV);
-    box.querySelector('#btnHistLimpar').addEventListener('click', function () {
-      const acoes = box.querySelector('.diag-historico-acoes');
-      acoes.innerHTML = '<span class="diag-confirmar">Apagar tudo?</span>' +
-        '<button type="button" class="btn btn--primary btn--sm" id="btnHistConfirmar">Sim, confirmar</button>' +
-        '<button type="button" class="btn btn--ghost btn--sm" id="btnHistCancelar">Cancelar</button>';
-      acoes.querySelector('#btnHistCancelar').addEventListener('click', mostrarHistorico);
-      acoes.querySelector('#btnHistConfirmar').addEventListener('click', limparHistorico);
-    });
+      }).join('') + '</ul><p>Selecione qualquer ciclo para revisar ou imprimir a ficha correspondente.</p>';
 
     box.querySelectorAll('[data-ciclo]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -508,7 +496,54 @@
   $('diagWhatsapp').addEventListener('input', function () {
     this.value = mascaraWhatsApp(this.value);
   });
-  $('btnBuscarHistorico').addEventListener('click', mostrarHistorico);
+  function exportarJSON() {
+    const dados = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf('vis_sphura_diag_') === 0) dados[k] = JSON.parse(localStorage.getItem(k));
+    }
+    const nome = ($('diagNome').value.trim() || 'participante')
+      .toLowerCase().replace(/\s+/g, '-');
+    dispararDownload(JSON.stringify(dados, null, 2),
+      'ficha-vis-sphura-' + nome + '.json', 'application/json;charset=utf-8');
+    mostrarStatus('Cópia de segurança salva no seu dispositivo.', false);
+  }
+
+  function carregarUltimoCiclo() {
+    if (!biotipoAtual) {
+      $('diagErro').textContent = 'Calcule o biotipo antes de abrir sua ficha salva.';
+      return;
+    }
+    const hist = carregarHistorico(chaveAtual());
+    if (!hist.length) {
+      $('diagErro').textContent = 'Nenhuma ficha salva para este nome e WhatsApp neste navegador.';
+      return;
+    }
+    const ultimo = hist[hist.length - 1];
+    const d = lerFormulario();
+    if (ultimo.diagnostico) biotipoAtual = ultimo.diagnostico;
+    if (ultimo.modalidade) $('diagModalidade').value = ultimo.modalidade;
+    if (ultimo.nivel) $('diagNivel').value = ultimo.nivel;
+    renderPlano(ultimo.planoCompleto || gerarPlano({
+      biotipo: ultimo.biotipoKey || (ultimo.diagnostico && ultimo.diagnostico.predominante) || 'meso',
+      modalidade: ultimo.modalidade || d.modalidade,
+      nivel: ultimo.nivel || d.nivel,
+      ciclo: ultimo.ciclo,
+      ajuste: ultimo.feedback || {}
+    }));
+    mostrarHistorico();
+    $('planilha').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function salvarPdf() {
+    const tituloOriginal = document.title;
+    const nome = ($('diagNome').value.trim() || 'Participante').replace(/\s+/g, '-');
+    document.title = 'Ficha-VIS-SPHURA-' + nome;
+    window.print();
+    setTimeout(function () { document.title = tituloOriginal; }, 500);
+  }
+
+  $('btnBuscarHistorico').addEventListener('click', carregarUltimoCiclo);
 
   $('btnCalcular').addEventListener('click', function () {
     const d = lerFormulario();
@@ -555,24 +590,6 @@
     setTimeout(function () { $('btnSalvarCiclo').textContent = 'Salvar ciclo no histórico'; }, 2500);
   });
 
-  $('btnCarregarUltimo').addEventListener('click', function () {
-    // O plano completo não é persistido; regera o ciclo salvo mais recente.
-    if (!biotipoAtual) { $('diagErro').textContent = 'Calcule o biotipo para carregar o último ciclo.'; return; }
-    const hist = carregarHistorico(chaveAtual());
-    if (!hist.length) { $('diagErro').textContent = 'Nenhum ciclo salvo para este nome/WhatsApp.'; return; }
-    const ultimo = hist[hist.length - 1];
-    const d = lerFormulario();
-    if (ultimo.diagnostico) biotipoAtual = ultimo.diagnostico;
-    if (ultimo.modalidade) $('diagModalidade').value = ultimo.modalidade;
-    if (ultimo.nivel) $('diagNivel').value = ultimo.nivel;
-    renderPlano(ultimo.planoCompleto || gerarPlano({
-      biotipo: ultimo.biotipoKey || (ultimo.diagnostico && ultimo.diagnostico.predominante) || 'meso',
-      modalidade: ultimo.modalidade || d.modalidade,
-      nivel: ultimo.nivel || d.nivel, ciclo: ultimo.ciclo, ajuste: ultimo.feedback || {}
-    }));
-    $('planilha').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
   $('btnLimpar').addEventListener('click', function () {
     ['diagNome', 'diagWhatsapp', 'diagIdade', 'diagAltura', 'diagPeso', 'diagPunho',
      'diagCintura', 'diagRegiao'].forEach(function (id) { $(id).value = ''; });
@@ -590,21 +607,23 @@
     planoAtual = null;
   });
 
-  $('btnExportar').addEventListener('click', function () {
-    const dados = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.indexOf('vis_sphura_diag_') === 0) dados[k] = JSON.parse(localStorage.getItem(k));
-    }
-    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'vis-sphura-diagnostico.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-
+  $('btnSalvarBackup').addEventListener('click', exportarJSON);
+  $('btnSalvarPdf').addEventListener('click', salvarPdf);
   $('btnExportarCSV').addEventListener('click', exportarCSV);
+
+  let confirmandoApagar = false;
+  $('btnApagarMemoria').addEventListener('click', function () {
+    if (!confirmandoApagar) {
+      confirmandoApagar = true;
+      this.textContent = 'Confirmar exclusão?';
+      this.classList.add('diag-confirmar');
+      return;
+    }
+    confirmandoApagar = false;
+    this.textContent = '\uD83D\uDDD1 Apagar memória';
+    this.classList.remove('diag-confirmar');
+    limparHistorico();
+  });
 
   $('fileImportar').addEventListener('change', function (e) {
     const arquivo = e.target.files && e.target.files[0];
@@ -643,5 +662,4 @@
     leitor.readAsText(arquivo);
   });
 
-  $('btnImprimir').addEventListener('click', function () { window.print(); });
 })();

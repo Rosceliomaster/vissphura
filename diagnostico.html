@@ -79,11 +79,8 @@
           </div>
         </div>
         <div class="diag-actions">
-          <button class="btn btn--ghost btn--sm" id="btnBuscarHistorico" type="button">Buscar meu histórico</button>
-          <button class="btn btn--ghost btn--sm" id="btnCarregarUltimo" type="button">Carregar última planilha salva</button>
-          <button class="btn btn--ghost btn--sm" id="btnExportar" type="button">Exportar JSON</button>
-          <button class="btn btn--ghost btn--sm" id="btnExportarCSV" type="button">Exportar CSV</button>
-          <label class="btn btn--ghost btn--sm" for="fileImportar">Importar JSON</label>
+          <button class="btn btn--ghost btn--sm" id="btnBuscarHistorico" type="button">Abrir minha ficha salva</button>
+          <label class="btn btn--ghost btn--sm" for="fileImportar">Restaurar cópia</label>
           <input id="fileImportar" type="file" accept="application/json,.json" hidden>
         </div>
         <div class="diag-historico" id="diagHistorico" hidden></div>
@@ -207,11 +204,14 @@
           <span class="diag-step">05</span>
           <div><h2>Planilha de treino — 4 semanas</h2><p>Progressão ciclo a ciclo, com controle dos 30 dias e espaço para anotações.</p></div>
         </div>
+        <div class="diag-actions no-print" style="margin-top:0">
+          <button class="btn btn--primary" id="btnSalvarPdf" type="button">&#128196; Salvar Ficha em PDF</button>
+          <button class="btn btn--ghost" id="btnSalvarBackup" type="button">💾 Salvar cópia (Backup)</button>
+          <button class="btn btn--ghost btn--sm" id="btnExportarCSV" type="button">Baixar planilha (Excel)</button>
+          <button class="btn btn--ghost" id="btnApagarMemoria" type="button">🗑️ Apagar memória</button>
+        </div>
         <div class="diag-tabs" id="diagTabs" role="tablist"></div>
         <div id="diagPlano" class="print-area"></div>
-        <div class="diag-actions no-print">
-          <button class="btn btn--primary" id="btnImprimir" type="button">Imprimir / Salvar PDF (A4)</button>
-        </div>
       </section>
     </div>
   </main>
