@@ -16,6 +16,7 @@ Criação e Copyright © Uracan Marketing Multimídia — Fone: 11 98002-7861
 import argparse
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from urllib.parse import urljoin
@@ -55,15 +56,18 @@ TITULO_ESPERADO = {
 }
 
 
-def buscar(url, timeout=15):
-    """GET simples; devolve (status, tipo, tamanho, corpo)."""
-    req = urllib.request.Request(url, headers={"User-Agent": "VisSphura-Validador/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            corpo = resp.read()
-            return resp.getcode(), resp.headers.get("Content-Type", ""), str(len(corpo)), corpo
-    except Exception as exc:
-        return 0, "", "", b""
+def buscar(url, timeout=15, tentativas=3):
+    """GET com novas tentativas; devolve (status, tipo, tamanho, corpo)."""
+    for tentativa in range(tentativas):
+        req = urllib.request.Request(url, headers={"User-Agent": "VisSphura-Validador/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                corpo = resp.read()
+                return resp.getcode(), resp.headers.get("Content-Type", ""), str(len(corpo)), corpo
+        except Exception:
+            if tentativa + 1 < tentativas:
+                time.sleep(0.5)
+    return 0, "", "", b""
 
 
 def validar_http(base):
