@@ -11,6 +11,7 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ```
 .
 ├── CHECKLIST_PUBLICACAO.md     # Roteiro de validação após publicar
+├── DOMINIOS.md                 # DNS/redirecionamento vissphura.com.br e .com
 ├── DIVULGACAO_TREINO.md        # Textos de abertura do piloto de 30 dias
 ├── deploy.py                  # Atalho: python deploy.py
 ├── deploy_config.example.json # Modelo do arquivo local de configuração
@@ -108,10 +109,12 @@ python tools/deploy_vercel.py
 O script atualiza as URLs em `js/main.js`, faz commit e push. Depois valide:
 
 ```powershell
-python tools/validar_publicacao.py --url "https://SEU_PROJETO.vercel.app" --browser
+python tools/validar_publicacao.py --url "https://vissphura.com.br" --browser
 ```
 
 `vercel.json` declara o projeto como estático (`framework: null`, raiz como `outputDirectory`).
+
+Endereço oficial: **https://vissphura.com.br**. O domínio `vissphura.com` redireciona para ele. Instruções de DNS no UOL e redirecionamento na Vercel em `DOMINIOS.md`.
 
 ## Publicar no GitHub Pages (alternativa)
 

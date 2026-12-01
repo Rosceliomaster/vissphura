@@ -4,7 +4,7 @@ Textos prontos para copiar e colar. Substitua apenas o que estiver entre colchet
 
 **Links oficiais**
 
-- Site: https://vissphura.vercel.app
+- Site: https://vissphura.com.br
 - Inscrição: https://forms.gle/ifCJF1gzkNtdELmHA
 - Comunidade: https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw
 - Contato: 11 98002-7861
@@ -28,7 +28,7 @@ Como funciona:
 Não importa se você está começando agora ou já treina: sem distinções, no seu ritmo, com respeito aos seus limites.
 
 👉 Inscrição gratuita: https://forms.gle/ifCJF1gzkNtdELmHA
-👉 Conheça o projeto: https://vissphura.vercel.app
+👉 Conheça o projeto: https://vissphura.com.br
 
 Depois de inscrever, entre na Comunidade: https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw
 
@@ -43,7 +43,7 @@ Bora escrever o seu Dia 01? 🔥
 Grátis. Vídeo diário no WhatsApp. Medalha eletrônica + certificado de 1 mês. Prêmios reais. Do seu ritmo, sem distinções.
 
 Inscreva-se: https://forms.gle/ifCJF1gzkNtdELmHA
-Site: https://vissphura.vercel.app
+Site: https://vissphura.com.br
 
 O Dia 01 começa quando você decidir. 👟
 
@@ -64,7 +64,7 @@ Aqui a gente forja consistência um dia de cada vez. Respeito mútuo, foco nos t
 
 🏅 Marcos: 1 dia · 1 semana · 15 dias · 1 mês — e depois Bimestre, Trimestre, Semestre e Ano.
 
-📄 Regulamento completo e certificado: https://vissphura.vercel.app
+📄 Regulamento completo e certificado: https://vissphura.com.br
 💬 Dúvidas: 11 98002-7861
 
 Bora forjar! 🔥

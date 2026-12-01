@@ -9,7 +9,7 @@ Uso:
       --whatsapp-url "https://chat.whatsapp.com/SEU_CONVITE"
 
 Depois, valide com:
-    python tools/validar_publicacao.py --url "https://SEU_PROJETO.vercel.app" --browser
+    python tools/validar_publicacao.py --url "https://vissphura.com.br" --browser
 
 Criação e Copyright © Uracan Marketing Multimídia — Fone: 11 98002-7861
 """
@@ -83,7 +83,7 @@ def main():
 
     push()
     print("\nAguarde o deploy do Vercel e valide com:")
-    print('  python tools/validar_publicacao.py --url "https://SEU_PROJETO.vercel.app" --browser')
+    print('  python tools/validar_publicacao.py --url "https://vissphura.com.br" --browser')
 
 
 if __name__ == "__main__":

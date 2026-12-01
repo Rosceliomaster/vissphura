@@ -21,6 +21,7 @@ HTML_FILES = [
 ]
 ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "CHECKLIST_PUBLICACAO.md",
+    "DOMINIOS.md",
     "DIVULGACAO_TREINO.md",
     "deploy.py",
     "deploy_config.example.json",
@@ -201,7 +202,7 @@ class TestEstrutura(unittest.TestCase):
             "function salvarPdf", "document.title", "window.print()",
             'assets/logo-vis-sphura.png', "print-only-header", "print-only-footer",
             "print-capitalize", "plan-dia__marca",
-            "https://vissphura.vercel.app", "11 98002-7861",
+            "https://vissphura.com.br", "11 98002-7861",
         ):
             with self.subTest(js=trecho):
                 self.assertIn(trecho, js)
@@ -319,12 +320,24 @@ class TestEstrutura(unittest.TestCase):
                 self.assertIn('href="regulamento.html"', html)
                 self.assertIn('href="midia-kit.html"', html)
 
+    def test_dominios_oficiais(self):
+        texto = ler("DOMINIOS.md")
+        for trecho in (
+            "https://vissphura.com.br",
+            "https://vissphura.com",
+            "76.76.21.21",
+            "cname.vercel-dns.com",
+            "Redirect to another domain",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, texto)
+
     def test_textos_de_divulgacao(self):
         texto = ler("DIVULGACAO_TREINO.md")
         for trecho in (
             "https://forms.gle/ifCJF1gzkNtdELmHA",
             "https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw",
-            "https://vissphura.vercel.app",
+            "https://vissphura.com.br",
             "Dia XX - Seu Nome Completo",
             "Criação e Copyright © Uracan Marketing Multimídia",
         ):

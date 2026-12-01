@@ -358,7 +358,7 @@
       esc(new Date().toLocaleDateString('pt-BR')) + '</div></div></div>';
 
     const rodapeImpressao = '<footer class="print-only-footer">' +
-      '<span><strong>Site:</strong> https://vissphura.vercel.app</span>' +
+      '<span><strong>Site:</strong> https://vissphura.com.br</span>' +
       '<span>·</span>' +
       '<span><strong>WhatsApp:</strong> 11 98002-7861</span>' +
       '</footer>';
