@@ -345,15 +345,23 @@
   }
 
   function renderFicha(plano, nome, whatsapp, biotipo) {
-    const cabecalhoImpressao = '<div class="print-only print-cabecalho">' +
-      '<strong>VIS SPHURA — FORÇA &amp; FORJA DIÁRIA | DIAGNÓSTICO DE FORJA</strong>' +
-      '<h2>FICHA DE TREINO — CICLO ' + String(plano.ciclo).padStart(2, '0') + ' (MÊS ' + plano.ciclo + ')</h2>' +
-      '<div class="print-cabecalho__grid"><span><strong>Atleta:</strong> ' + esc(nome) + '</span>' +
-      '<span><strong>WhatsApp:</strong> ' + esc(whatsapp) + '</span>' +
-      '<span><strong>Biotipo:</strong> ' + esc(biotipo) + '</span>' +
-      '<span><strong>Modalidade:</strong> ' + esc(plano.modalidadeTitulo) + '</span>' +
-      '<span><strong>Nível:</strong> ' + esc(plano.nivel) + '</span>' +
-      '<span><strong>Emitido em:</strong> ' + esc(new Date().toLocaleDateString('pt-BR')) + '</span></div></div>';
+    const cabecalhoImpressao = '<div class="print-only-header">' +
+      '<div class="print-brand">' +
+      '<img src="assets/logo-vis-sphura.png" alt="VIS SPHURA" class="print-logo">' +
+      '<div><span class="print-kicker">VIS SPHURA · Força &amp; Forja Diária</span>' +
+      '<h2>FICHA DE TREINO — CICLO ' + String(plano.ciclo).padStart(2, '0') +
+      ' (MÊS ' + plano.ciclo + ')</h2></div></div>' +
+      '<div class="print-meta">' +
+      '<div><strong>Atleta:</strong> ' + esc(nome) + '</div>' +
+      '<div><strong>Biotipo:</strong> ' + esc(biotipo) + ' · <strong>Modalidade:</strong> ' + esc(plano.modalidadeTitulo) + '</div>' +
+      '<div><strong>Nível:</strong> ' + esc(plano.nivel) + ' · <strong>Emitido em:</strong> ' +
+      esc(new Date().toLocaleDateString('pt-BR')) + '</div></div></div>';
+
+    const rodapeImpressao = '<footer class="print-only-footer">' +
+      '<span><strong>Site:</strong> https://vissphura.vercel.app</span>' +
+      '<span>·</span>' +
+      '<span><strong>WhatsApp:</strong> 11 98002-7861</span>' +
+      '</footer>';
 
     const cabecalho = '<div class="plan-secao"><h2>Ficha do atleta — Ciclo ' + plano.ciclo + '</h2>' +
       '<p><strong>Nome:</strong> ' + esc(nome) + ' &nbsp; | &nbsp; <strong>WhatsApp:</strong> ' + esc(whatsapp) +
@@ -388,7 +396,7 @@
       '<div class="plan-checklist">' + dias + '</div>' +
       '<h4>Anotações e feedback do ciclo</h4>' +
       '<div class="plan-anotacoes">O que evoluiu? O que travou? Onde houve desconforto? O que ajustar no próximo ciclo?</div></div>' +
-      fechamento;
+      fechamento + rodapeImpressao;
   }
 
   let planoAtual = null;

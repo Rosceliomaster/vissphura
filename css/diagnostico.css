@@ -110,10 +110,12 @@
   .plan-checklist { grid-template-columns: repeat(5, 1fr); }
 }
 
-.print-only { display: none; }
+.print-only,
+.print-only-header,
+.print-only-footer { display: none; }
 
 @media print {
-  @page { size: A4 portrait; margin: 12mm; }
+  @page { size: A4 portrait; margin: 14mm 12mm 18mm 12mm; }
   html, body {
     background: #fff !important; color: #111 !important; padding: 0 !important;
     font-size: 10pt; line-height: 1.35;
@@ -128,8 +130,50 @@
   .print-only { display: block !important; }
   .print-area, .print-area * { color: #111 !important; }
   .plan-ficha h2, .plan-ficha h3, .plan-ficha h4 { color: #111 !important; }
-  .print-cabecalho { border-bottom: 2px solid #111; padding-bottom: 8px; margin-bottom: 12px; }
-  .print-cabecalho__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: .82rem; }
+  .print-only-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid #111;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    color: #111;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-brand { display: flex; align-items: center; gap: 10px; }
+  .print-logo {
+    max-height: 36px;
+    width: auto;
+    object-fit: contain;
+    filter: contrast(1.1);
+  }
+  .print-kicker {
+    display: block;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .print-only-header h2 { margin: 2px 0 0; font-size: 12pt; }
+  .print-meta { font-size: 8.5pt; text-align: right; line-height: 1.35; }
+  .print-only-footer {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #555;
+    font-size: 8.5pt;
+    color: #222;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   .plan-tabela { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
   .plan-tabela thead { display: table-header-group; }
   .plan-tabela tr { break-inside: avoid; page-break-inside: avoid; }
