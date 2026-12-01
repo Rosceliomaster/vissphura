@@ -84,6 +84,7 @@ def validar_http(base):
             ("const GOOGLE_FORMS_URL = 'https://forms.gle/", "link do Google Forms configurado"),
             ("const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/", "link da Comunidade configurado"),
             ("const WHATSAPP_CORRIDA_URL = 'https://chat.whatsapp.com/", "link do grupo de corrida configurado"),
+            ("const WHATSAPP_FORJA_URL = 'https://chat.whatsapp.com/", "link do grupo da Forja configurado"),
         ):
             ok = trecho in js
             print(f"  {'OK ' if ok else 'FALHA'} {descricao}")
@@ -164,6 +165,15 @@ def validar_navegador(base, enviar_teste):
         print(f"  {'OK ' if ok else 'FALHA'} botão do grupo de corrida configurado")
         if not ok:
             falhas.append("link do grupo de corrida não configurado")
+
+        page.goto(urljoin(base, "diagnostico.html"), wait_until="load")
+        links_forja = page.evaluate(
+            "() => Array.from(document.querySelectorAll('[data-grupo-forja-link]')).map(a => a.href)"
+        )
+        ok = any("chat.whatsapp.com/" in link for link in links_forja)
+        print(f"  {'OK ' if ok else 'FALHA'} botão do grupo da Forja configurado")
+        if not ok:
+            falhas.append("link do grupo da Forja não configurado")
 
         if enviar_teste:
             print("\n  Inscrição agora acontece no Google Forms — preencha manualmente no navegador para testar.")

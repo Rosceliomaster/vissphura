@@ -110,6 +110,35 @@
   .plan-checklist { grid-template-columns: repeat(5, 1fr); }
 }
 
+/* Cartão do grupo Diagnóstico de Forja */
+.forja-grupo-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 18px; margin-bottom: 24px; padding: 22px 24px;
+  border-radius: 16px; border: 1px solid var(--border-strong);
+  background: linear-gradient(160deg, rgba(46,34,70,.88), rgba(25,20,38,.96));
+}
+.forja-grupo-conteudo { flex: 1 1 380px; max-width: 640px; }
+.forja-grupo-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.forja-grupo-tag, .forja-grupo-subtag {
+  font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+  padding: 4px 12px; border-radius: 999px;
+}
+.forja-grupo-tag {
+  text-transform: uppercase; color: var(--lilac-light);
+  background: rgba(192,132,252,.14); border: 1px solid var(--border-strong);
+}
+.forja-grupo-subtag { color: var(--muted); background: rgba(255,255,255,.06); }
+.forja-grupo-titulo { margin: 0 0 6px; font-size: 1.08rem; color: #fff; }
+.forja-grupo-texto { margin: 0; font-size: .9rem; color: var(--muted); }
+.forja-grupo-acao { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.forja-grupo-nota { font-size: .75rem; color: var(--muted-2); }
+
+@media (max-width: 640px) {
+  .forja-grupo-acao { width: 100%; align-items: stretch; }
+  .forja-grupo-acao .btn { width: 100%; }
+  .forja-grupo-nota { text-align: center; }
+}
+
 .print-only,
 .print-only-header,
 .print-only-footer { display: none; }

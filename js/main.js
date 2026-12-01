@@ -17,6 +17,7 @@
   const GOOGLE_FORMS_URL = 'https://forms.gle/ifCJF1gzkNtdELmHA';
   const GOOGLE_FORMS_CORRIDA_URL = 'https://forms.gle/ifCJF1gzkNtdELmHA';
   const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/KSWxBuzgEOj5ic1xWGHkAw';
+  const WHATSAPP_FORJA_URL = 'https://chat.whatsapp.com/D52f49aUwdI85iPDfAIkRN';
   const WHATSAPP_CORRIDA_URL = 'https://chat.whatsapp.com/Kg9oU0zSGPUG8cDnSQ6xTT';
 
   /* Mantém todos os botões de inscrição/grupo sincronizados. */
@@ -31,6 +32,9 @@
   });
   document.querySelectorAll('[data-grupo-corrida-link]').forEach(function (el) {
     el.href = WHATSAPP_CORRIDA_URL;
+  });
+  document.querySelectorAll('[data-grupo-forja-link]').forEach(function (el) {
+    el.href = WHATSAPP_FORJA_URL;
   });
 
   /* ---------- Cabeçalho e menu mobile ---------- */

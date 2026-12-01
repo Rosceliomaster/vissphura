@@ -236,6 +236,10 @@ class TestSiteBrowser(unittest.TestCase):
     def test_diagnostico_gera_e_salva_ciclo(self):
         self.driver.goto(self.url("diagnostico.html"))
         self.assertTrue(self.driver.is_visible("#btnCalcular"))
+        links_forja = self.driver.eval(
+            "return Array.from(document.querySelectorAll('[data-grupo-forja-link]')).map(a => a.href);"
+        )
+        self.assertTrue(any("chat.whatsapp.com/" in link for link in links_forja))
         self.driver.fill("#diagNome", "Teste Diagnostico")
         self.driver.fill("#diagWhatsapp", "11980027861")
         self.driver.fill("#diagIdade", "30")

@@ -181,7 +181,10 @@ class TestEstrutura(unittest.TestCase):
             "btnSalvarBackup", "btnExportarCSV", "btnApagarMemoria",
             "Abrir minha ficha salva", "Restaurar cópia",
             "Salvar Ficha em PDF", "Salvar cópia (Backup)", "Apagar memória",
-            "Limpar campos", "css/diagnostico.css", "js/diagnostico.js",
+            "Limpar campos", "forja-grupo-card",
+            "Participar do Grupo da Forja",
+            "https://chat.whatsapp.com/D52f49aUwdI85iPDfAIkRN",
+            "css/diagnostico.css", "js/diagnostico.js",
         ):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, html)
@@ -202,12 +205,18 @@ class TestEstrutura(unittest.TestCase):
             with self.subTest(js=trecho):
                 self.assertIn(trecho, js)
 
+        principal = ler("js/main.js")
+        self.assertIn("WHATSAPP_FORJA_URL", principal)
+        self.assertIn("data-grupo-forja-link", principal)
+        self.assertIn("https://chat.whatsapp.com/D52f49aUwdI85iPDfAIkRN", principal)
+
         css = ler("css/diagnostico.css")
         self.assertIn("@media print", css)
         self.assertIn("A4", css)
         self.assertIn("14mm 12mm 18mm 12mm", css)
         self.assertIn(".print-only-footer", css)
         self.assertIn("print-logo", css)
+        self.assertIn(".forja-grupo-card", css)
 
     def test_politica_medalha_fisica_opcional(self):
         premiacoes = ler("premiacoes.html")
