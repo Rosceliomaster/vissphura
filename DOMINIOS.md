@@ -56,7 +56,32 @@ Alternativa (opcional) via `vercel.json`, caso prefira versionar o redirecioname
 
 Esse bloco **não foi aplicado** ao `vercel.json` do projeto para não conflitar com o redirecionamento configurado no painel.
 
-## 4. Validação
+## 4. Via código Python (API da Vercel)
+
+O script `tools/configurar_dominios_vercel.py` faz as mesmas entradas pela REST API da Vercel: adiciona `vissphura.com.br` e `vissphura.com`, tenta verificar ambos e configura o redirecionamento 301 de `vissphura.com` (e `www.vissphura.com`, se existir) para o domínio principal.
+
+1. Crie um Access Token em **Vercel → Settings → Tokens** com escopo de projetos/domínios.
+2. Defina o token no ambiente (nunca escreva no repositório):
+
+```powershell
+$env:VERCEL_TOKEN = "seu_token_aqui"
+```
+
+3. Simule (não altera nada):
+
+```powershell
+python tools/configurar_dominios_vercel.py
+```
+
+4. Aplique:
+
+```powershell
+python tools/configurar_dominios_vercel.py --yes
+```
+
+Se o projeto estiver em um time, use `--team-id ID` ou `--slug SLUG`. O script imprime o estado final de cada domínio (verificado e redirecionamento). Se algum ficar `verificada=False`, aguarde o DNS e rode novamente com `--yes`.
+
+## 5. Validação
 
 Depois que o DNS propagar:
 

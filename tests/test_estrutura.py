@@ -36,6 +36,7 @@ ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "tools/publicar_github.py",
     "tools/deploy.py",
     "tools/deploy_vercel.py",
+    "tools/configurar_dominios_vercel.py",
     "tools/gerar_pacote_deploy.py",
     "tools/validar_publicacao.py",
     "regulamento.pdf",
@@ -328,9 +329,20 @@ class TestEstrutura(unittest.TestCase):
             "76.76.21.21",
             "cname.vercel-dns.com",
             "Redirect to another domain",
+            "configurar_dominios_vercel.py",
+            "VERCEL_TOKEN",
         ):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, texto)
+
+    def test_script_dominios_vercel(self):
+        script = ler("tools/configurar_dominios_vercel.py")
+        for trecho in (
+            "VERCEL_TOKEN", "/v10/projects/", "/verify", "redirectStatusCode",
+            "vissphura.com.br", "vissphura.com", "--yes", "--team-id",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, script)
 
     def test_textos_de_divulgacao(self):
         texto = ler("DIVULGACAO_TREINO.md")
