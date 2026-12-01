@@ -37,6 +37,7 @@ ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "tools/deploy.py",
     "tools/deploy_vercel.py",
     "tools/configurar_dominios_vercel.py",
+    "tools/rodar_dominios.py",
     "tools/gerar_pacote_deploy.py",
     "tools/validar_publicacao.py",
     "regulamento.pdf",
@@ -330,6 +331,8 @@ class TestEstrutura(unittest.TestCase):
             "cname.vercel-dns.com",
             "Redirect to another domain",
             "configurar_dominios_vercel.py",
+            "rodar_dominios.py",
+            "--yes --validar",
             "VERCEL_TOKEN",
         ):
             with self.subTest(trecho=trecho):
@@ -341,6 +344,16 @@ class TestEstrutura(unittest.TestCase):
             "VERCEL_TOKEN", "/v10/projects/", "/verify", "redirectStatusCode",
             "vissphura.com.br", "vissphura.com", "--yes", "--team-id",
             "texto literal de exemplo", "escopo de Projects e Domains",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, script)
+
+    def test_orquestrador_dominios(self):
+        script = ler("tools/rodar_dominios.py")
+        for trecho in (
+            "getpass", "--abrir-painel", "--validar", "--yes",
+            "vissphura.com.br", "VERCEL_TOKEN", "configurar_dominios_vercel.py",
+            "validar_publicacao.py",
         ):
             with self.subTest(trecho=trecho):
                 self.assertIn(trecho, script)

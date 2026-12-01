@@ -40,6 +40,7 @@ Site institucional estático do piloto de 30 dias: gratuito para o participante,
 ├── tools/deploy.py            # Commit + push + Pages para Rosceliomaster/vissphura
 ├── tools/deploy_vercel.py     # Commit + push para deploy automático no Vercel
 ├── tools/configurar_dominios_vercel.py # Domínios/redirecionamento via API Vercel
+├── tools/rodar_dominios.py     # Orquestra token + domínios + validação
 ├── tools/gerar_pacote_deploy.py # Gera vis_sphura_deploy_pack.zip compatível
 ├── tools/validar_publicacao.py # Valida o site já publicado
 └── README.md

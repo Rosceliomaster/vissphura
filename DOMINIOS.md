@@ -56,7 +56,19 @@ Alternativa (opcional) via `vercel.json`, caso prefira versionar o redirecioname
 
 Esse bloco **não foi aplicado** ao `vercel.json` do projeto para não conflitar com o redirecionamento configurado no painel.
 
-## 4. Via código Python (API da Vercel)
+## 4. Comando único (orquestrador)
+
+Se você quer um único comando que pede o token com segurança, configura os domínios e valida o site:
+
+```powershell
+cd "C:\Users\PC 2\Downloads\Site Projeto fisico saudavel"
+python tools\rodar_dominios.py
+python tools\rodar_dominios.py --yes --validar
+```
+
+O token pode vir de `VERCEL_TOKEN` ou ser digitado quando o script pedir (sem aparecer na tela). Ele nunca é gravado em arquivo.
+
+## 5. Via código Python (API da Vercel)
 
 O script `tools/configurar_dominios_vercel.py` faz as mesmas entradas pela REST API da Vercel: adiciona `vissphura.com.br` e `vissphura.com`, tenta verificar ambos e configura o redirecionamento 301 de `vissphura.com` (e `www.vissphura.com`, se existir) para o domínio principal.
 
@@ -81,7 +93,7 @@ python tools/configurar_dominios_vercel.py --yes
 
 Se o projeto estiver em um time, use `--team-id ID` ou `--slug SLUG`. O script imprime o estado final de cada domínio (verificado e redirecionamento). Se algum ficar `verificada=False`, aguarde o DNS e rode novamente com `--yes`.
 
-## 5. Validação
+## 6. Validação
 
 Depois que o DNS propagar:
 
