@@ -27,6 +27,9 @@ PAGINAS = [
     "cadastro.html",
     "patrocinadores.html",
     "corrida.html",
+    "diagnostico.html",
+    "css/diagnostico.css",
+    "js/diagnostico.js",
     "regulamento.html",
     "midia-kit.html",
     "regulamento.pdf",
@@ -46,6 +49,7 @@ TITULO_ESPERADO = {
     "cadastro.html": "Inscrição Oficial",
     "patrocinadores.html": "Patrocinadores",
     "corrida.html": "Vis a Vis",
+    "diagnostico.html": "Diagnóstico de Forja",
     "regulamento.html": "Regulamento",
     "midia-kit.html": "Mídia Kit",
 }
