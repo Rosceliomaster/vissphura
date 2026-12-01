@@ -38,6 +38,7 @@ ARQUIVOS_OBRIGATORIOS = HTML_FILES + [
     "tools/deploy_vercel.py",
     "tools/configurar_dominios_vercel.py",
     "tools/rodar_dominios.py",
+    "tools/verificar_redirecionamentos.py",
     "tools/gerar_pacote_deploy.py",
     "tools/validar_publicacao.py",
     "regulamento.pdf",
@@ -332,6 +333,7 @@ class TestEstrutura(unittest.TestCase):
             "Redirect to another domain",
             "configurar_dominios_vercel.py",
             "rodar_dominios.py",
+            "verificar_redirecionamentos.py",
             "--yes --validar",
             "VERCEL_TOKEN",
         ):

@@ -93,7 +93,15 @@ python tools/configurar_dominios_vercel.py --yes
 
 Se o projeto estiver em um time, use `--team-id ID` ou `--slug SLUG`. O script imprime o estado final de cada domínio (verificado e redirecionamento). Se algum ficar `verificada=False`, aguarde o DNS e rode novamente com `--yes`.
 
-## 6. Validação
+## 6. Verificar redirecionamentos
+
+```powershell
+python tools\verificar_redirecionamentos.py
+```
+
+O script mostra a cadeia completa (301/302/307/308) e o destino final de cada domínio. Marca como **PENDENTE** tudo que ainda não termina em `https://vissphura.com.br/`.
+
+## 7. Validação
 
 Depois que o DNS propagar:
 
