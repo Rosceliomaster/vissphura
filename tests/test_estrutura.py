@@ -200,6 +200,7 @@ class TestEstrutura(unittest.TestCase):
             "Abrir Ficha", "Confirmar exclusão?", "text/csv;charset=utf-8",
             "function salvarPdf", "document.title", "window.print()",
             'assets/logo-vis-sphura.png', "print-only-header", "print-only-footer",
+            "print-capitalize", "plan-dia__marca",
             "https://vissphura.vercel.app", "11 98002-7861",
         ):
             with self.subTest(js=trecho):
@@ -217,6 +218,9 @@ class TestEstrutura(unittest.TestCase):
         self.assertIn(".print-only-footer", css)
         self.assertIn("print-logo", css)
         self.assertIn(".forja-grupo-card", css)
+        self.assertIn("table-layout: fixed", css)
+        self.assertIn(".plan-dia__marca", css)
+        self.assertIn("print-capitalize", css)
 
     def test_politica_medalha_fisica_opcional(self):
         premiacoes = ler("premiacoes.html")

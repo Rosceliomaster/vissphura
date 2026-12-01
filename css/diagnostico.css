@@ -99,6 +99,10 @@
   text-align: center; font-size: .75rem; color: var(--muted);
 }
 .plan-dia strong { display: block; color: #fff; font-size: .85rem; }
+.plan-dia__marca {
+  display: block; width: 70%; height: 10px; margin: 4px auto 0;
+  border-bottom: 1px solid var(--border-strong);
+}
 .plan-anotacoes {
   border: 1px dashed var(--border-strong); border-radius: 10px;
   min-height: 80px; padding: 12px; color: var(--muted-2);
@@ -203,13 +207,29 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .plan-tabela { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+  .plan-tabela {
+    width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9.2pt;
+  }
+  .plan-tabela colgroup col:nth-child(1), .plan-tabela th:nth-child(1), .plan-tabela td:nth-child(1) { width: 17%; }
+  .plan-tabela colgroup col:nth-child(2), .plan-tabela th:nth-child(2), .plan-tabela td:nth-child(2) { width: 30%; }
+  .plan-tabela colgroup col:nth-child(3), .plan-tabela th:nth-child(3), .plan-tabela td:nth-child(3) { width: 11%; }
+  .plan-tabela colgroup col:nth-child(4), .plan-tabela th:nth-child(4), .plan-tabela td:nth-child(4) { width: 16%; }
+  .plan-tabela colgroup col:nth-child(5), .plan-tabela th:nth-child(5), .plan-tabela td:nth-child(5) { width: 11%; }
+  .plan-tabela colgroup col:nth-child(6), .plan-tabela th:nth-child(6), .plan-tabela td:nth-child(6) { width: 15%; }
   .plan-tabela thead { display: table-header-group; }
   .plan-tabela tr { break-inside: avoid; page-break-inside: avoid; }
+  .plan-tabela th, .plan-tabela td {
+    overflow-wrap: anywhere; word-break: break-word;
+  }
   .plan-tabela th { background: #f0f0f0 !important; color: #111 !important; border-color: #444 !important; padding: 6px 8px !important; }
   .plan-tabela td { border-color: #444 !important; color: #111 !important; padding: 6px 8px !important; }
   .plan-dia { border-color: #888 !important; color: #111 !important; }
   .plan-dia strong { color: #111 !important; }
+  .plan-dia__marca {
+    display: block; width: 70%; height: 10px; margin: 4px auto 0;
+    border-bottom: 1px solid #888;
+  }
+  .print-capitalize { text-transform: capitalize; }
   .plan-anotacoes { border-color: #888 !important; color: #111 !important; }
   .plan-fechamento { border: 1px solid #888; padding: 10px; margin-top: 12px; font-size: .82rem; }
   .plan-secao { break-inside: avoid; page-break-inside: avoid; }

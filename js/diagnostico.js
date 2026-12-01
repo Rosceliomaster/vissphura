@@ -352,9 +352,9 @@
       '<h2>FICHA DE TREINO — CICLO ' + String(plano.ciclo).padStart(2, '0') +
       ' (MÊS ' + plano.ciclo + ')</h2></div></div>' +
       '<div class="print-meta">' +
-      '<div><strong>Atleta:</strong> ' + esc(nome) + '</div>' +
+      '<div><strong>Atleta:</strong> <span class="print-capitalize">' + esc(nome) + '</span></div>' +
       '<div><strong>Biotipo:</strong> ' + esc(biotipo) + ' · <strong>Modalidade:</strong> ' + esc(plano.modalidadeTitulo) + '</div>' +
-      '<div><strong>Nível:</strong> ' + esc(plano.nivel) + ' · <strong>Emitido em:</strong> ' +
+      '<div><strong>Nível:</strong> <span class="print-capitalize">' + esc(plano.nivel) + '</span> · <strong>Emitido em:</strong> ' +
       esc(new Date().toLocaleDateString('pt-BR')) + '</div></div></div>';
 
     const rodapeImpressao = '<footer class="print-only-footer">' +
@@ -384,7 +384,8 @@
 
     let dias = '';
     for (let d = 1; d <= 30; d++) {
-      dias += '<div class="plan-dia"><strong>D' + String(d).padStart(2, '0') + '</strong>___ / ___</div>';
+      dias += '<div class="plan-dia"><strong>D' + String(d).padStart(2, '0') +
+        '</strong><span class="plan-dia__marca" aria-hidden="true"></span></div>';
     }
 
     const fechamento = '<div class="plan-secao print-fechamento"><h3>Fechamento do ciclo — preencher para reformular o próximo mês</h3>' +
